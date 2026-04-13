@@ -1,0 +1,195 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/role/index",
+    "pages/index/index",
+    "pages/student/job-list/index",
+    "pages/student/messages/index",
+    "pages/student/profile/index"
+  ],
+  "subPackages": [
+    {
+      "root": "packageStudent",
+      "name": "student",
+      "pages": [
+        "pages/job-detail/index",
+        "pages/resume-list/index",
+        "pages/resume-edit/index",
+        "pages/resume-preview/index",
+        "pages/applications/index",
+        "pages/applications-enhanced/index",
+        "pages/job-match/index",
+        "pages/resume-optimize/index",
+        "pages/resume-diagnosis/index",
+        "pages/interview/index",
+        "pages/resume-maker/index",
+        "pages/jobfair-list/index",
+        "pages/jobfair-detail/index",
+        "pages/jobfair-map/index",
+        "pages/jobfair-reservations/index",
+        "pages/jobfair-queue/index",
+        "pages/jobfair-feedback/index",
+        "pages/agreement/index",
+        "pages/agreement-detail/index",
+        "pages/data-center/index",
+        "pages/career-plan/index",
+        "pages/ai-chat/index",
+        "pages/ai-agent/index",
+        "pages/resources/index",
+        "pages/alumni/index",
+        "pages/alumni-detail/index",
+        "pages/career-test/index",
+        "pages/career-test/holland/index",
+        "pages/career-test/mbti/index",
+        "pages/career-test/result/index",
+        "pages/career-test/recommendations/index"
+      ]
+    },
+    {
+      "root": "packageEnterprise",
+      "name": "enterprise",
+      "pages": [
+        "pages/index/index",
+        "pages/job-list/index",
+        "pages/job-create/index",
+        "pages/job-detail/index",
+        "pages/job-edit/index",
+        "pages/applications/index",
+        "pages/resume-list/index",
+        "pages/resume-batch-download/index",
+        "pages/resume-detail/index",
+        "pages/interview-arrange/index",
+        "pages/interview-schedule/index",
+        "pages/interview-evaluate/index",
+        "pages/certification/index",
+        "pages/company-info/index",
+        "pages/account-settings/index",
+        "pages/help-center/index",
+        "pages/ai-jd-assistant/index",
+        "pages/profile/index",
+        "pages/messages/index",
+        "pages/jd-assistant/index",
+        "pages/match/index",
+        "pages/ai-interview/index",
+        "pages/ai-screen/index",
+        "pages/ai-screen-history/index",
+        "pages/favorites/index",
+        "pages/jobfair-list/index",
+        "pages/jobfair-detail/index",
+        "pages/campus/index",
+        "pages/campus-create/index",
+        "pages/campus-detail/index",
+        "pages/agreements/index",
+        "pages/agreement-detail/index"
+      ]
+    },
+    {
+      "root": "packageCollege",
+      "name": "college",
+      "pages": [
+        "pages/index/index",
+        "pages/jobfair-list/index",
+        "pages/jobfair-detail/index",
+        "pages/jobfair-create/index",
+        "pages/students/index",
+        "pages/student-import/index",
+        "pages/student-detail/index",
+        "pages/statistics/index",
+        "pages/materials/index",
+        "pages/material-detail/index",
+        "pages/messages/index",
+        "pages/profile/index",
+        "pages/account-settings/index",
+        "pages/help-center/index",
+        "pages/workflow/index",
+        "pages/workflow-detail/index"
+      ]
+    },
+    {
+      "root": "packageAdmin",
+      "name": "admin",
+      "pages": [
+        "pages/index/index",
+        "pages/enterprises/index",
+        "pages/enterprise-detail/index",
+        "pages/jobfairs/index",
+        "pages/jobfair-detail/index",
+        "pages/dashboard/index",
+        "pages/statistics/index",
+        "pages/logs/index",
+        "pages/backup/index",
+        "pages/profile/index",
+        "pages/students/index",
+        "pages/student-detail/index",
+        "pages/colleges/index",
+        "pages/messages/index",
+        "pages/message-detail/index",
+        "pages/reports/index",
+        "pages/reports/employment-rate/index",
+        "pages/reports/enterprise-stats/index",
+        "pages/reports/graduate-destination/index",
+        "pages/reports/salary-stats/index",
+        "pages/reports/jobfair-summary/index",
+        "pages/reports/student-detail/index",
+        "pages/system-config/index",
+        "pages/option-config/index",
+        "pages/data-import/index",
+        "pages/permission/index",
+        "pages/role-edit/index",
+        "pages/data-quality/index"
+      ]
+    },
+    {
+      "root": "packageEducation",
+      "name": "education",
+      "pages": [
+        "pages/index/index",
+        "pages/universities/index",
+        "pages/university-detail/index",
+        "pages/dashboard/index",
+        "pages/notices/index",
+        "pages/notice-detail/index",
+        "pages/profile/index",
+        "pages/profile-edit/index"
+      ]
+    }
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "WeChat",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#2563EB",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "./assets/tabbar/home.png",
+        "selectedIconPath": "./assets/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/student/job-list/index",
+        "text": "岗位",
+        "iconPath": "./assets/tabbar/briefcase.png",
+        "selectedIconPath": "./assets/tabbar/briefcase-active.png"
+      },
+      {
+        "pagePath": "pages/student/messages/index",
+        "text": "消息",
+        "iconPath": "./assets/tabbar/bell.png",
+        "selectedIconPath": "./assets/tabbar/bell-active.png"
+      },
+      {
+        "pagePath": "pages/student/profile/index",
+        "text": "我的",
+        "iconPath": "./assets/tabbar/user.png",
+        "selectedIconPath": "./assets/tabbar/user-active.png"
+      }
+    ]
+  }
+}

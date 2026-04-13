@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920">
+  <title>招聘会数据大屏</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 1920px;
+      height: 1080px;
+      background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3a 100%);
+      color: #fff;
+      font-family: 'Microsoft YaHei', sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      width: 1920px;
+      height: 1080px;
+      position: relative;
+    }
+
+    /* 顶部标题 */
+    .header {
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+      position: relative;
+    }
+
+    .title {
+      font-size: 42px;
+      font-weight: bold;
+      color: #00d4ff;
+      text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+    }
+
+    .status {
+      position: absolute;
+      right: 40px;
+      text-align: right;
+    }
+
+    .status-text {
+      color: #00ff88;
+      font-size: 18px;
+    }
+
+    .status-time {
+      color: #666;
+      font-size: 14px;
+    }
+
+    /* 核心数据卡片 */
+    .stats-row {
+      height: 160px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      padding: 20px 0;
+    }
+
+    .stat-card {
+      width: 380px;
+      height: 120px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 2px solid var(--color);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      box-shadow: 0 0 20px var(--shadow);
+    }
+
+    .stat-icon {
+      font-size: 48px;
+      margin-right: 20px;
+    }
+
+    .stat-value {
+      font-size: 56px;
+      font-weight: bold;
+      color: var(--color);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 18px;
+      color: #888;
+    }
+
+    /* 主体内容区 */
+    .main-content {
+      height: 780px;
+      display: flex;
+      padding: 20px 30px;
+      gap: 30px;
+    }
+
+    /* 面板通用样式 */
+    .panel {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 12px;
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      padding: 20px;
+    }
+
+    .panel-title {
+      font-size: 24px;
+      font-weight: bold;
+      color: #00d4ff;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    .panel-subtitle {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    /* 左侧面板 */
+    .left-panel {
+      width: 500px;
+    }
+
+    .live-item {
+      background: rgba(0, 255, 136, 0.05);
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-left: 3px solid #00ff88;
+    }
+
+    .live-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .live-name {
+      color: #00ff88;
+      font-size: 16px;
+    }
+
+    .live-time {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .live-content {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .live-content span {
+      color: #fff;
+    }
+
+    /* 中间面板 */
+    .center-panel {
+      flex: 1;
+    }
+
+    .table-header {
+      display: flex;
+      padding: 12px 15px;
+      background: rgba(0, 212, 255, 0.1);
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .table-header span {
+      color: #00d4ff;
+      font-size: 14px;
+    }
+
+    .table-row {
+      display: flex;
+      padding: 12px 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .table-row span {
+      font-size: 13px;
+    }
+
+    .col-time { width: 15%; color: #888; }
+    .col-name { width: 12%; color: #fff; }
+    .col-major { width: 18%; color: #aaa; }
+    .col-company { width: 20%; color: #fff; }
+    .col-job { width: 20%; color: #aaa; }
+    .col-match { width: 15%; text-align: center; color: #00ff88; }
+
+    /* 右侧面板 */
+    .right-panel {
+      width: 450px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .rank-panel {
+      flex: 1;
+    }
+
+    .rank-item {
+      margin-bottom: 15px;
+    }
+
+    .rank-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .rank-num {
+      color: #ffaa00;
+      font-size: 14px;
+      width: 20px;
+    }
+
+    .rank-name {
+      color: #fff;
+      font-size: 14px;
+      flex: 1;
+      margin-left: 10px;
+    }
+
+    .rank-value {
+      color: #00ff88;
+      font-size: 14px;
+    }
+
+    .rank-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .rank-fill {
+      height: 100%;
+      border-radius: 3px;
+    }
+
+    .rank-fill.blue {
+      background: linear-gradient(90deg, #00d4ff, #00ff88);
+    }
+
+    .rank-fill.orange {
+      background: linear-gradient(90deg, #ff6699, #ffaa00);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 顶部标题 -->
+    <div class="header">
+      <div class="title" id="fairName">2024春季校园招聘会数据大屏</div>
+      <div class="status">
+        <div class="status-text">● 进行中</div>
+        <div class="status-time">2024-03-31 09:00-17:00</div>
+      </div>
+    </div>
+
+    <!-- 核心数据 -->
+    <div class="stats-row">
+      <div class="stat-card" style="--color: #00d4ff; --shadow: rgba(0,212,255,0.2)">
+        <div class="stat-icon">🏢</div>
+        <div>
+          <div class="stat-value">156</div>
+          <div class="stat-label">参展企业数</div>
+        </div>
+      </div>
+      <div class="stat-card" style="--color: #00ff88; --shadow: rgba(0,255,136,0.2)">
+        <div class="stat-icon">💼</div>
+        <div>
+          <div class="stat-value">411</div>
+          <div class="stat-label">招聘职位数</div>
+        </div>
+      </div>
+      <div class="stat-card" style="--color: #ffaa00; --shadow: rgba(255,170,0,0.2)">
+        <div class="stat-icon">👥</div>
+        <div>
+          <div class="stat-value">586</div>
+          <div class="stat-label">参与求职者数</div>
+        </div>
+      </div>
+      <div class="stat-card" style="--color: #ff6699; --shadow: rgba(255,102,153,0.2)">
+        <div class="stat-icon">📄</div>
+        <div>
+          <div class="stat-value">1654</div>
+          <div class="stat-label">职位投递总数</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 主体内容 -->
+    <div class="main-content">
+      <!-- 左侧：实时动态 -->
+      <div class="panel left-panel">
+        <div class="panel-title">📡 实时参与动态</div>
+        <div class="panel-subtitle">最新投递 · 实时更新</div>
+        <div id="liveList">
+          <div class="live-item">
+            <div class="live-header">
+              <span class="live-name">杨**</span>
+              <span class="live-time">13:23:53</span>
+            </div>
+            <div class="live-content">投递了 <span>教师</span> - 长沙市雨花区金海中学</div>
+          </div>
+          <div class="live-item">
+            <div class="live-header">
+              <span class="live-name">刘**</span>
+              <span class="live-time">13:22:30</span>
+            </div>
+            <div class="live-content">投递了 <span>高中英语</span> - 张家界市金海高级中学</div>
+          </div>
+          <div class="live-item">
+            <div class="live-header">
+              <span class="live-name">张**</span>
+              <span class="live-time">13:21:15</span>
+            </div>
+            <div class="live-content">投递了 <span>软件工程师</span> - 腾讯科技</div>
+          </div>
+          <div class="live-item">
+            <div class="live-header">
+              <span class="live-name">李**</span>
+              <span class="live-time">13:20:08</span>
+            </div>
+            <div class="live-content">投递了 <span>产品经理</span> - 阿里巴巴</div>
+          </div>
+          <div class="live-item">
+            <div class="live-header">
+              <span class="live-name">王**</span>
+              <span class="live-time">13:19:45</span>
+            </div>
+            <div class="live-content">投递了 <span>前端开发</span> - 字节跳动</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 中间：投递记录 -->
+      <div class="panel center-panel">
+        <div class="panel-title">📊 投递记录详情</div>
+        <div class="table-header">
+          <span class="col-time">时间</span>
+          <span class="col-name">求职者</span>
+          <span class="col-major">专业</span>
+          <span class="col-company">企业</span>
+          <span class="col-job">岗位</span>
+          <span class="col-match">匹配度</span>
+        </div>
+        <div id="recordList">
+          <div class="table-row">
+            <span class="col-time">13:23:53</span>
+            <span class="col-name">杨**</span>
+            <span class="col-major">汉语言文学</span>
+            <span class="col-company">长沙市雨花区金海中学</span>
+            <span class="col-job">教师</span>
+            <span class="col-match">高</span>
+          </div>
+          <div class="table-row">
+            <span class="col-time">13:22:30</span>
+            <span class="col-name">刘**</span>
+            <span class="col-major">英语</span>
+            <span class="col-company">张家界市金海高级中学</span>
+            <span class="col-job">高中英语</span>
+            <span class="col-match">高</span>
+          </div>
+          <div class="table-row">
+            <span class="col-time">13:21:15</span>
+            <span class="col-name">张**</span>
+            <span class="col-major">计算机科学</span>
+            <span class="col-company">腾讯科技</span>
+            <span class="col-job">软件工程师</span>
+            <span class="col-match">高</span>
+          </div>
+          <div class="table-row">
+            <span class="col-time">13:20:08</span>
+            <span class="col-name">李**</span>
+            <span class="col-major">工商管理</span>
+            <span class="col-company">阿里巴巴</span>
+            <span class="col-job">产品经理</span>
+            <span class="col-match">高</span>
+          </div>
+          <div class="table-row">
+            <span class="col-time">13:19:45</span>
+            <span class="col-name">王**</span>
+            <span class="col-major">软件工程</span>
+            <span class="col-company">字节跳动</span>
+            <span class="col-job">前端开发</span>
+            <span class="col-match">高</span>
+          </div>
+          <div class="table-row">
+            <span class="col-time">13:18:30</span>
+            <span class="col-name">赵**</span>
+            <span class="col-major">数据科学</span>
+            <span class="col-company">百度</span>
+            <span class="col-job">数据分析师</span>
+            <span class="col-match">高</span>
+          </div>
+          <div class="table-row">
+            <span class="col-time">13:17:20</span>
+            <span class="col-name">孙**</span>
+            <span class="col-major">市场营销</span>
+            <span class="col-company">京东</span>
+            <span class="col-job">营销策划</span>
+            <span class="col-match">中</span>
+          </div>
+          <div class="table-row">
+            <span class="col-time">13:16:55</span>
+            <span class="col-name">周**</span>
+            <span class="col-major">财务管理</span>
+            <span class="col-company">华为</span>
+            <span class="col-job">财务专员</span>
+            <span class="col-match">高</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：热度榜 -->
+      <div class="right-panel">
+        <!-- 公司热度榜 -->
+        <div class="panel rank-panel">
+          <div class="panel-title">🏆 公司热度榜</div>
+          <div class="rank-item">
+            <div class="rank-header">
+              <span class="rank-num">1</span>
+              <span class="rank-name">广州祈信金属制品有限公司</span>
+              <span class="rank-value">100°</span>
+            </div>
+            <div class="rank-bar"><div class="rank-fill blue" style="width: 100%"></div></div>
+          </div>
+          <div class="rank-item">
+            <div class="rank-header">
+              <span class="rank-num">2</span>
+              <span class="rank-name">梧州医学高等专科学校</span>
+              <span class="rank-value">86°</span>
+            </div>
+            <div class="rank-bar"><div class="rank-fill blue" style="width: 86%"></div></div>
+          </div>
+          <div class="rank-item">
+            <div class="rank-header">
+              <span class="rank-num">3</span>
+              <span class="rank-name">广东利元亨智能装备</span>
+              <span class="rank-value">70°</span>
+            </div>
+            <div class="rank-bar"><div class="rank-fill blue" style="width: 70%"></div></div>
+          </div>
+          <div class="rank-item">
+            <div class="rank-header">
+              <span class="rank-num">4</span>
+              <span class="rank-name">深圳市盐田区人民医院</span>
+              <span class="rank-value">69°</span>
+            </div>
+            <div class="rank-bar"><div class="rank-fill blue" style="width: 69%"></div></div>
+          </div>
+          <div class="rank-item">
+            <div class="rank-header">
+              <span class="rank-num">5</span>
+              <span class="rank-name">长沙市雨花区金海中学</span>
+              <span class="rank-value">63°</span>
+            </div>
+            <div class="rank-bar"><div class="rank-fill blue" style="width: 63%"></div></div>
+          </div>
+        </div>
+
+        <!-- 岗位热度榜 -->
+        <div class="panel rank-panel">
+          <div class="panel-title">🔥 岗位热度榜</div>
+          <div class="rank-item">
+            <div class="rank-header">
+              <span class="rank-num">1</span>
+              <span class="rank-name">临床护理</span>
+              <span class="rank-value">100°</span>
+            </div>
+            <div class="rank-bar"><div class="rank-fill orange" style="width: 100%"></div></div>
+          </div>
+          <div class="rank-item">
+            <div class="rank-header">
+              <span class="rank-num">2</span>
+              <span class="rank-name">教师</span>
+              <span class="rank-value">64°</span>
+            </div>
+            <div class="rank-bar"><div class="rank-fill orange" style="width: 64%"></div></div>
+          </div>
+          <div class="rank-item">
+            <div class="rank-header">
+              <span class="rank-num">3</span>
+              <span class="rank-name">软件工程师</span>
+              <span class="rank-value">57°</span>
+            </div>
+            <div class="rank-bar"><div class="rank-fill orange" style="width: 57%"></div></div>
+          </div>
+          <div class="rank-item">
+            <div class="rank-header">
+              <span class="rank-num">4</span>
+              <span class="rank-name">会计助理</span>
+              <span class="rank-value">55°</span>
+            </div>
+            <div class="rank-bar"><div class="rank-fill orange" style="width: 55%"></div></div>
+          </div>
+          <div class="rank-item">
+            <div class="rank-header">
+              <span class="rank-num">5</span>
+              <span class="rank-name">财务助理</span>
+              <span class="rank-value">53°</span>
+            </div>
+            <div class="rank-bar"><div class="rank-fill orange" style="width: 53%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 从URL获取参数
+    const params = new URLSearchParams(window.location.search);
+    const fairName = params.get('fair_name') || '2024春季校园招聘会';
+    const fairId = params.get('fair_id') || '1';
+    
+    document.getElementById('fairName').textContent = decodeURIComponent(fairName) + ' - 数据大屏';
+    
+    console.log('招聘会ID:', fairId);
+    console.log('招聘会名称:', fairName);
+  </script>
+</body>
+</html>

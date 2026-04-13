@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>现场管理大屏 - 高校就业服务平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1920px;
+            margin: 0 auto;
+        }
+
+        /* 顶部标题栏 */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 24px 32px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .header-title h1 {
+            font-size: 32px;
+            color: #1a1a1a;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .header-title p {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .online-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: #f0fdf4;
+            border-radius: 20px;
+            color: #10b981;
+            font-size: 16px;
+        }
+
+        .online-dot {
+            width: 12px;
+            height: 12px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .current-time {
+            text-align: right;
+        }
+
+        .time-display {
+            font-size: 48px;
+            font-weight: bold;
+            color: #1a1a1a;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .date-display {
+            font-size: 16px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        /* 公告滚动栏 */
+        .announcement {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 16px 24px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .announcement-icon {
+            font-size: 24px;
+        }
+
+        .announcement-text {
+            font-size: 18px;
+            flex: 1;
+        }
+
+        /* 核心数据卡片 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            color: #666;
+        }
+
+        .stat-value {
+            font-size: 48px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-sub {
+            font-size: 18px;
+            color: #999;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar {
+            background: #f3f4f6;
+            border-radius: 8px;
+            height: 12px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 8px;
+            transition: width 1s ease;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* 中间区域 */
+        .middle-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .section-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #1a1a1a;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* 展位状态 */
+        .booth-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .booth-item {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .booth-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .booth-area {
+            width: 48px;
+            height: 48px;
+            background: #3b82f6;
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .booth-issue {
+            padding: 4px 12px;
+            background: #fef2f2;
+            color: #dc2626;
+            border-radius: 12px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .booth-bar {
+            background: #e5e7eb;
+            border-radius: 8px;
+            height: 32px;
+            overflow: hidden;
+            display: flex;
+            margin-bottom: 12px;
+        }
+
+        .booth-bar-fill {
+            height: 100%;
+            transition: width 1s ease;
+        }
+
+        .booth-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .booth-stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a1a1a;
+        }
+
+        .booth-stat-label {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        /* 趋势图 */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            padding-top: 40px;
+        }
+
+        .chart-y-axis {
+            position: absolute;
+            left: 0;
+            top: 40px;
+            bottom: 0;
+            width: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: right;
+            padding-right: 12px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .chart-area {
+            margin-left: 60px;
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .chart-grid {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .chart-grid-line {
+            width: 100%;
+            height: 1px;
+            background: #e5e7eb;
+        }
+
+        .chart-bar-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .chart-bar {
+            width: 48px;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px 8px 0 0;
+            transition: height 1s ease;
+        }
+
+        .chart-label {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        /* 底部区域 */
+        .bottom-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        /* 问题列表 */
+        .issue-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .issue-item {
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .issue-item.pending {
+            background: #fef2f2;
+            border-color: #fca5a5;
+        }
+
+        .issue-item.processing {
+            background: #fffbeb;
+            border-color: #fcd34d;
+        }
+
+        .issue-item.resolved {
+            background: #f0fdf4;
+            border-color: #86efac;
+        }
+
+        .issue-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .issue-type {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .issue-type-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .issue-status {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .issue-status.pending {
+            background: #dc2626;
+            color: white;
+        }
+
+        .issue-status.processing {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .issue-status.resolved {
+            background: #10b981;
+            color: white;
+        }
+
+        .issue-description {
+            font-size: 16px;
+            color: #1a1a1a;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .issue-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .issue-location {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .issue-handler {
+            color: #3b82f6;
+        }
+
+        /* 快捷操作 */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .action-button {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-button:hover {
+            background: #e5e7eb;
+            transform: translateY(-2px);
+        }
+
+        .action-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .action-label {
+            font-size: 16px;
+            color: #1a1a1a;
+        }
+
+        /* 颜色配置 */
+        .text-blue { color: #3b82f6; }
+        .text-green { color: #10b981; }
+        .text-red { color: #dc2626; }
+        .text-purple { color: #8b5cf6; }
+        .text-amber { color: #f59e0b; }
+        .text-cyan { color: #06b6d4; }
+
+        .bg-blue { background: #dbeafe; }
+        .bg-green { background: #d1fae5; }
+        .bg-red { background: #fee2e2; }
+        .bg-purple { background: #ede9fe; }
+        .bg-amber { background: #fef3c7; }
+        .bg-cyan { background: #cffafe; }
+
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部标题栏 -->
+        <div class="header">
+            <div class="header-left">
+                <div class="header-icon">📅</div>
+                <div class="header-title">
+                    <h1 id="jobfairName">2024春季校园招聘会</h1>
+                    <p>现场管理实时看板</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="online-status">
+                    <div class="online-dot"></div>
+                    <span>实时在线</span>
+                </div>
+                <div class="current-time">
+                    <div class="time-display" id="timeDisplay">14:09:35</div>
+                    <div class="date-display" id="dateDisplay">2024年3月31日 星期日</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 公告滚动栏 -->
+        <div class="announcement">
+            <span class="announcement-icon">📢</span>
+            <div class="announcement-text" id="announcement">温馨提示：请各位同学带好简历，有序排队等候面试</div>
+        </div>
+
+        <!-- 核心数据卡片 -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon bg-blue" style="color: #3b82f6;">👨‍🎓</div>
+                    <div class="stat-label">学生签到</div>
+                </div>
+                <div class="stat-value" id="studentCount">2,156</div>
+                <div class="stat-sub">/ 3,500</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="studentProgress" style="width: 62%; background: #3b82f6;"></div>
+                </div>
+                <div class="progress-text">62% 完成率</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon bg-purple" style="color: #8b5cf6;">🏢</div>
+                    <div class="stat-label">企业签到</div>
+                </div>
+                <div class="stat-value" id="enterpriseCount">98</div>
+                <div class="stat-sub">/ 120</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="enterpriseProgress" style="width: 82%; background: #8b5cf6;"></div>
+                </div>
+                <div class="progress-text">82% 完成率</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon bg-green" style="color: #10b981;">📈</div>
+                    <div class="stat-label">当前在场</div>
+                </div>
+                <div class="stat-value" id="onlineCount">1,250</div>
+                <div class="stat-sub">高峰 10:30 (1,580人)</div>
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 16px;">
+                    <span style="color: #10b981;">↑ +12%</span>
+                    <span style="color: #6b7280; font-size: 14px;">较上小时</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon bg-red" style="color: #dc2626;">⚠️</div>
+                    <div class="stat-label">待处理问题</div>
+                </div>
+                <div class="stat-value" id="issueCount" style="color: #dc2626;">3</div>
+                <div class="stat-sub">共 5 个问题</div>
+                <div style="display: flex; gap: 8px; margin-top: 16px;">
+                    <span style="padding: 4px 8px; background: #fee2e2; color: #dc2626; border-radius: 12px; font-size: 14px;">🔴 待处理 3</span>
+                    <span style="padding: 4px 8px; background: #fef3c7; color: #f59e0b; border-radius: 12px; font-size: 14px;">🟡 处理中 1</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 中间区域 -->
+        <div class="middle-section">
+            <!-- 展位状态 -->
+            <div class="section-card">
+                <h2 class="section-title">展位状态分布</h2>
+                <div style="display: flex; gap: 24px; margin-bottom: 20px;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div style="width: 16px; height: 16px; background: #10b981; border-radius: 4px;"></div>
+                        <span style="color: #6b7280; font-size: 14px;">已占用</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div style="width: 16px; height: 16px; background: #e5e7eb; border-radius: 4px;"></div>
+                        <span style="color: #6b7280; font-size: 14px;">空闲</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div style="width: 16px; height: 16px; background: #dc2626; border-radius: 4px;"></div>
+                        <span style="color: #6b7280; font-size: 14px;">异常</span>
+                    </div>
+                </div>
+                <div class="booth-grid" id="boothGrid">
+                    <!-- 动态生成 -->
+                </div>
+            </div>
+
+            <!-- 签到趋势 -->
+            <div class="section-card">
+                <h2 class="section-title">签到趋势</h2>
+                <div class="chart-container">
+                    <div class="chart-y-axis">
+                        <span>2000</span>
+                        <span>1500</span>
+                        <span>1000</span>
+                        <span>500</span>
+                        <span>0</span>
+                    </div>
+                    <div class="chart-area">
+                        <div class="chart-grid">
+                            <div class="chart-grid-line"></div>
+                            <div class="chart-grid-line"></div>
+                            <div class="chart-grid-line"></div>
+                            <div class="chart-grid-line"></div>
+                            <div class="chart-grid-line"></div>
+                        </div>
+                        <div id="chartBars">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部区域 -->
+        <div class="bottom-section">
+            <!-- 现场问题 -->
+            <div class="section-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 class="section-title" style="margin: 0;">现场问题</h2>
+                    <div style="padding: 8px 16px; background: #fee2e2; color: #dc2626; border-radius: 20px; display: flex; align-items: center; gap: 8px;">
+                        <span>⚠️</span>
+                        <span style="font-weight: 500;">3 待处理</span>
+                    </div>
+                </div>
+                <div class="issue-list" id="issueList">
+                    <!-- 动态生成 -->
+                </div>
+            </div>
+
+            <!-- 快捷操作 -->
+            <div class="section-card">
+                <h2 class="section-title">快捷操作</h2>
+                <div class="quick-actions">
+                    <div class="action-button" onclick="handleBroadcast()">
+                        <div class="action-icon bg-blue" style="color: #3b82f6;">📢</div>
+                        <div class="action-label">发送广播</div>
+                    </div>
+                    <div class="action-button" onclick="handleEmergency()">
+                        <div class="action-icon bg-red" style="color: #dc2626;">📞</div>
+                        <div class="action-label">紧急联系</div>
+                    </div>
+                    <div class="action-button">
+                        <div class="action-icon bg-green" style="color: #10b981;">📍</div>
+                        <div class="action-label">展位管理</div>
+                    </div>
+                    <div class="action-button">
+                        <div class="action-icon bg-purple" style="color: #8b5cf6;">📊</div>
+                        <div class="action-label">数据导出</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 模拟数据
+        const mockData = {
+            stats: {
+                totalStudents: 3500,
+                checkedInStudents: 2156,
+                totalEnterprises: 120,
+                checkedInEnterprises: 98,
+                peakTime: '10:30',
+                peakCount: 1580,
+                currentOnline: 1250
+            },
+            boothStats: [
+                { area: 'A', total: 30, occupied: 28, empty: 2, issues: 1 },
+                { area: 'B', total: 25, occupied: 23, empty: 2, issues: 0 },
+                { area: 'C', total: 20, occupied: 18, empty: 2, issues: 2 },
+                { area: 'D', total: 15, occupied: 12, empty: 3, issues: 0 }
+            ],
+            hourlyData: [
+                { hour: '08:00', checkInCount: 320, onlineCount: 320 },
+                { hour: '09:00', checkInCount: 680, onlineCount: 850 },
+                { hour: '10:00', checkInCount: 520, onlineCount: 1250 },
+                { hour: '11:00', checkInCount: 380, onlineCount: 1580 },
+                { hour: '12:00', checkInCount: 156, onlineCount: 1320 },
+                { hour: '13:00', checkInCount: 280, onlineCount: 1450 }
+            ],
+            issues: [
+                { id: 1, type: 'booth', description: 'A区15号展位电源故障', location: 'A区15号展位', status: 'pending', time: '09:30' },
+                { id: 2, type: 'traffic', description: 'B区入口人流拥堵', location: 'B区入口', status: 'processing', time: '10:15', handler: '安保组张三' },
+                { id: 3, type: 'facilities', description: 'C区洗手间排队过长', location: 'C区洗手间', status: 'pending', time: '10:45' },
+                { id: 4, type: 'other', description: '有学生反映找不到企业展位', location: '服务台', status: 'resolved', time: '09:50', handler: '志愿者李四' },
+                { id: 5, type: 'booth', description: 'D区5号展位桌椅损坏', location: 'D区5号展位', status: 'pending', time: '11:20' }
+            ],
+            announcements: [
+                '📢 温馨提示：请各位同学带好简历，有序排队等候面试',
+                '🔔 重要通知：A区15号展位已修复，请相关企业前往确认',
+                '⏰ 时间提醒：招聘会将在16:30结束，请合理安排时间',
+                '🔔 新增企业：字节跳动已到达现场，展位号C区08号'
+            ]
+        };
+
+        // 初始化
+        function init() {
+            updateTime();
+            renderBoothGrid();
+            renderChart();
+            renderIssueList();
+            startAnnouncementRotation();
+            
+            // 定时更新
+            setInterval(updateTime, 1000);
+            setInterval(updateStats, 30000);
+        }
+
+        // 更新时间
+        function updateTime() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const dateStr = now.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
+            
+            document.getElementById('timeDisplay').textContent = timeStr;
+            document.getElementById('dateDisplay').textContent = dateStr;
+        }
+
+        // 更新统计数据
+        function updateStats() {
+            // 模拟实时更新
+            const studentCount = mockData.stats.checkedInStudents + Math.floor(Math.random() * 20);
+            const enterpriseCount = mockData.stats.checkedInEnterprises + Math.floor(Math.random() * 5);
+            const onlineCount = mockData.stats.currentOnline + Math.floor(Math.random() * 100) - 50;
+            
+            document.getElementById('studentCount').textContent = studentCount.toLocaleString();
+            document.getElementById('enterpriseCount').textContent = enterpriseCount;
+            document.getElementById('onlineCount').textContent = onlineCount.toLocaleString();
+        }
+
+        // 渲染展位网格
+        function renderBoothGrid() {
+            const grid = document.getElementById('boothGrid');
+            grid.innerHTML = mockData.boothStats.map(area => {
+                const occupancyRate = (area.occupied / area.total * 100).toFixed(0);
+                const issueRate = (area.issues / area.total * 100).toFixed(0);
+                const emptyRate = (area.empty / area.total * 100).toFixed(0);
+                
+                return `
+                    <div class="booth-item">
+                        <div class="booth-header">
+                            <div class="booth-area">${area.area}</div>
+                            ${area.issues > 0 ? `<div class="booth-issue">⚠️ ${area.issues}</div>` : ''}
+                        </div>
+                        <div class="booth-bar">
+                            <div class="booth-bar-fill" style="width: ${occupancyRate}%; background: #10b981;"></div>
+                            <div class="booth-bar-fill" style="width: ${issueRate}%; background: #dc2626;"></div>
+                        </div>
+                        <div class="booth-stats">
+                            <div>
+                                <div class="booth-stat-value">${area.occupied}</div>
+                                <div class="booth-stat-label">已占用</div>
+                            </div>
+                            <div>
+                                <div class="booth-stat-value">${area.empty}</div>
+                                <div class="booth-stat-label">空闲</div>
+                            </div>
+                            <div>
+                                <div class="booth-stat-value" style="color: #dc2626;">${area.issues}</div>
+                                <div class="booth-stat-label">异常</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 渲染图表
+        function renderChart() {
+            const maxOnline = Math.max(...mockData.hourlyData.map(d => d.onlineCount));
+            const chartBars = document.getElementById('chartBars');
+            
+            chartBars.innerHTML = mockData.hourlyData.map(data => {
+                const height = (data.onlineCount / maxOnline * 100).toFixed(0);
+                return `
+                    <div class="chart-bar-container">
+                        <div class="chart-bar" style="height: ${height}%;"></div>
+                        <div class="chart-label">${data.hour}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 渲染问题列表
+        function renderIssueList() {
+            const list = document.getElementById('issueList');
+            const typeIcons = {
+                booth: { icon: '📍', label: '展位问题', color: '#3b82f6' },
+                facilities: { icon: '🔧', label: '设施问题', color: '#f59e0b' },
+                traffic: { icon: '👥', label: '人流疏导', color: '#10b981' },
+                other: { icon: '❓', label: '其他问题', color: '#6b7280' }
+            };
+            const statusLabels = {
+                pending: '待处理',
+                processing: '处理中',
+                resolved: '已解决'
+            };
+            
+            list.innerHTML = mockData.issues.map(issue => {
+                const typeInfo = typeIcons[issue.type];
+                return `
+                    <div class="issue-item ${issue.status}">
+                        <div class="issue-header">
+                            <div class="issue-type">
+                                <div class="issue-type-icon" style="background: ${typeInfo.color}20; color: ${typeInfo.color};">
+                                    ${typeInfo.icon}
+                                </div>
+                                <span>${typeInfo.label}</span>
+                            </div>
+                            <div class="issue-status ${issue.status}">${statusLabels[issue.status]}</div>
+                        </div>
+                        <div class="issue-description">${issue.description}</div>
+                        <div class="issue-footer">
+                            <div class="issue-location">
+                                <span>📍 ${issue.location}</span>
+                                <span style="margin-left: 16px;">🕐 ${issue.time}</span>
+                            </div>
+                            ${issue.handler ? `<div class="issue-handler">${issue.handler}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 公告轮播
+        function startAnnouncementRotation() {
+            let index = 0;
+            setInterval(() => {
+                index = (index + 1) % mockData.announcements.length;
+                document.getElementById('announcement').textContent = mockData.announcements[index];
+            }, 10000);
+        }
+
+        // 发送广播
+        function handleBroadcast() {
+            alert('广播功能：可以向全场发送广播通知');
+        }
+
+        // 紧急联系
+        function handleEmergency() {
+            alert('紧急联系：安保组、医疗组、后勤组、志愿者组');
+        }
+
+        // 页面加载完成后初始化
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>

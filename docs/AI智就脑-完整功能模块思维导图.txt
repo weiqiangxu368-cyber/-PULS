@@ -1,0 +1,1144 @@
+AI智就脑-小程序完整功能模块（已开发）
+├── 一、学生端（packageStudent）- 小程序独立端
+│   │
+│   │  【说明】学生端小程序独立运行，不包含管理后台入口
+│   │  TabBar：首页 | 岗位 | 消息 | 我的
+│   │
+│   ├── 1.首页模块
+│   │   ├── 页面：pages/index/index.tsx
+│   │   ├── 功能点
+│   │   │   ├── 顶部搜索栏
+│   │   │   │   ├── 搜索岗位（关键词、地点、薪资）
+│   │   │   │   ├── 搜索企业
+│   │   │   │   └── 搜索招聘会
+│   │   │   ├── 就业数据卡片
+│   │   │   │   ├── 我校就业率展示
+│   │   │   │   ├── 本专业就业率
+│   │   │   │   └── 平均薪资统计
+│   │   │   ├── 推荐招聘会
+│   │   │   │   ├── 招聘会卡片展示
+│   │   │   │   ├── 一键报名按钮
+│   │   │   │   └── 查看更多入口
+│   │   │   ├── 推荐岗位
+│   │   │   │   ├── 岗位卡片展示
+│   │   │   │   ├── AI匹配度显示
+│   │   │   │   └── 一键投递功能
+│   │   │   └── AI助手入口
+│   │   │       ├── 快速咨询入口
+│   │   │       └── 常见问题快捷入口
+│   │   └── 后端接口：GET /api/student/home
+│   │
+│   ├── 2.岗位模块
+│   │   ├── 岗位列表页：pages/student/job-list/index.tsx
+│   │   │   ├── 筛选条件
+│   │   │   │   ├── 薪资范围筛选
+│   │   │   │   ├── 工作地点筛选（省/市）
+│   │   │   │   ├── 学历要求筛选
+│   │   │   │   ├── 工作经验筛选
+│   │   │   │   └── 行业类型筛选
+│   │   │   ├── 岗位卡片
+│   │   │   │   ├── 岗位名称
+│   │   │   │   ├── 企业名称
+│   │   │   │   ├── 薪资范围
+│   │   │   │   ├── 工作地点
+│   │   │   │   ├── 发布时间
+│   │   │   │   └── AI匹配度百分比
+│   │   │   └── 排序方式
+│   │   │       ├── 最新发布
+│   │   │       ├── 薪资最高
+│   │   │       └── 匹配度最高
+│   │   ├── 岗位详情页：pages/job-detail/index.tsx
+│   │   │   ├── 岗位基本信息
+│   │   │   │   ├── 岗位名称
+│   │   │   │   ├── 薪资范围（月薪/日薪/面议）
+│   │   │   │   ├── 工作地点
+│   │   │   │   ├── 学历要求
+│   │   │   │   ├── 经验要求
+│   │   │   │   └── 招聘人数
+│   │   │   ├── 岗位描述
+│   │   │   │   ├── 岗位职责详情
+│   │   │   │   ├── 任职要求详情
+│   │   │   │   └── 福利待遇列表
+│   │   │   ├── 企业信息卡片
+│   │   │   │   ├── 企业Logo
+│   │   │   │   ├── 企业名称
+│   │   │   │   ├── 企业规模
+│   │   │   │   └── 所属行业
+│   │   │   ├── 操作按钮
+│   │   │   │   ├── 一键投递简历
+│   │   │   │   ├── 收藏岗位
+│   │   │   │   └── 分享岗位
+│   │   │   └── AI匹配分析
+│   │   │       ├── 匹配度评分
+│   │   │       ├── 匹配原因分析
+│   │   │       └── 提升建议
+│   │   ├── AI岗位匹配页：pages/job-match/index.tsx
+│   │   │   ├── 基于简历的岗位推荐
+│   │   │   ├── 匹配度算法展示
+│   │   │   └── 推荐岗位列表
+│   │   └── 后端接口
+│   │       ├── GET /api/student/jobs（列表）
+│   │       ├── GET /api/student/jobs/:id（详情）
+│   │       └── POST /api/student/jobs/:id/apply（投递）
+│   │
+│   ├── 3.简历模块
+│   │   ├── 简历列表页：pages/resume-list/index.tsx
+│   │   │   ├── 我的简历列表
+│   │   │   ├── 默认简历标识
+│   │   │   ├── 创建新简历按钮
+│   │   │   └── 上传简历文件入口
+│   │   ├── 简历编辑页：pages/resume-edit/index.tsx
+│   │   │   ├── 基本信息
+│   │   │   │   ├── 姓名、性别、出生年月
+│   │   │   │   ├── 联系电话、电子邮箱
+│   │   │   │   └── 求职意向
+│   │   │   ├── 教育背景
+│   │   │   │   ├── 学校名称
+│   │   │   │   ├── 专业名称
+│   │   │   │   ├── 学历层次
+│   │   │   │   └── 在校时间
+│   │   │   ├── 工作经历
+│   │   │   │   ├── 公司名称
+│   │   │   │   ├── 职位名称
+│   │   │   │   ├── 工作时间
+│   │   │   │   └── 工作内容描述
+│   │   │   ├── 项目经历
+│   │   │   │   ├── 项目名称
+│   │   │   │   ├── 项目角色
+│   │   │   │   ├── 项目时间
+│   │   │   │   └── 项目描述
+│   │   │   ├── 技能证书
+│   │   │   │   ├── 技能列表
+│   │   │   │   └── 证书列表
+│   │   │   └── 荣誉奖项
+│   │   ├── 简历预览页：pages/resume-preview/index.tsx
+│   │   │   ├── 简历预览模板
+│   │   │   ├── 导出PDF功能
+│   │   │   └── 分享简历
+│   │   ├── AI简历优化页：pages/resume-optimize/index.tsx
+│   │   │   ├── AI优化建议
+│   │   │   ├── 目标岗位选择
+│   │   │   └── 一键应用优化
+│   │   ├── AI简历诊断页：pages/resume-diagnosis/index.tsx
+│   │   │   ├── 简历完整度评分
+│   │   │   ├── 问题诊断列表
+│   │   │   └── 改进建议
+│   │   ├── AI简历生成页：pages/resume-maker/index.tsx
+│   │   │   ├── 填写基本信息
+│   │   │   ├── 选择简历模板
+│   │   │   └── AI一键生成简历
+│   │   └── 后端接口
+│   │       ├── GET /api/student/resumes（列表）
+│   │       ├── GET /api/student/resumes/:id（详情）
+│   │       ├── POST /api/student/resumes（创建）
+│   │       ├── PUT /api/student/resumes/:id（更新）
+│   │       ├── POST /api/student/resumes/upload（上传）
+│   │       ├── POST /api/student/ai-assist/resume-optimize/:id（AI优化）
+│   │       └── POST /api/student/ai-assist/resume-diagnose/:id（AI诊断）
+│   │
+│   ├── 4.招聘会模块
+│   │   ├── 招聘会列表页：pages/jobfair-list/index.tsx
+│   │   │   ├── 筛选条件
+│   │   │   │   ├── 状态筛选（报名中/进行中/已结束）
+│   │   │   │   ├── 类型筛选（综合/专场/线上）
+│   │   │   │   └── 时间筛选
+│   │   │   └── 招聘会卡片
+│   │   │       ├── 招聘会名称
+│   │   │       ├── 举办时间
+│   │   │       ├── 举办地点
+│   │   │       ├── 企业数量
+│   │   │       └── 报名状态
+│   │   ├── 招聘会详情页：pages/jobfair-detail/index.tsx
+│   │   │   ├── 基本信息
+│   │   │   │   ├── 招聘会名称
+│   │   │   │   ├── 举办时间
+│   │   │   │   ├── 举办地点
+│   │   │   │   └── 主办单位
+│   │   │   ├── 参会企业列表
+│   │   │   │   ├── 企业列表展示
+│   │   │   │   ├── 企业筛选搜索
+│   │   │   │   └── 展位号显示
+│   │   │   └── 操作按钮
+│   │   │       ├── 在线报名
+│   │   │       ├── 取消报名
+│   │   │       └── 签到打卡
+│   │   ├── 展位地图页：pages/jobfair-map/index.tsx
+│   │   │   ├── 展位分布图
+│   │   │   ├── 企业定位标记
+│   │   │   └── 导航功能
+│   │   ├── 我的预约页：pages/jobfair-reservations/index.tsx
+│   │   │   ├── 已报名招聘会
+│   │   │   ├── 已签到记录
+│   │   │   └── 投递记录
+│   │   ├── 排队等候页：pages/jobfair-queue/index.tsx
+│   │   │   ├── 企业排队状态
+│   │   │   ├── 我的排队号
+│   │   │   └── 预计等待时间
+│   │   ├── 招聘会反馈页：pages/jobfair-feedback/index.tsx
+│   │   │   ├── 参会反馈表单
+│   │   │   └── 满意度评价
+│   │   └── 后端接口
+│   │       ├── GET /api/student/jobfairs（列表）
+│   │       ├── GET /api/student/jobfairs/:id（详情）
+│   │       ├── POST /api/student/jobfairs/:id/reserve（预约）
+│   │       ├── POST /api/student/jobfairs/:id/cancel（取消）
+│   │       └── POST /api/student/jobfairs/:id/checkin（签到）
+│   │
+│   ├── 5.AI智能助手模块
+│   │   ├── AI对话页：pages/ai-chat/index.tsx
+│   │   │   ├── 多轮对话界面
+│   │   │   ├── 历史对话记录
+│   │   │   ├── 快捷问题推荐
+│   │   │   └── 支持豆包/DeepSeek/Kimi模型
+│   │   ├── AI智能体页：pages/ai-agent/index.tsx
+│   │   │   ├── 就业咨询智能体
+│   │   │   ├── 面试辅导智能体
+│   │   │   ├── 职业规划智能体
+│   │   │   └── 政策解读智能体
+│   │   └── 后端接口
+│   │       ├── POST /api/ai/chat（AI对话）
+│   │       └── POST /api/ai/test-model（模型测试）
+│   │
+│   ├── 6.面试模块
+│   │   ├── 模拟面试页：pages/interview/index.tsx
+│   │   │   ├── 选择面试岗位类型
+│   │   │   ├── AI生成面试问题
+│   │   │   ├── 语音回答录制
+│   │   │   ├── AI评分反馈
+│   │   │   └── 面试报告生成
+│   │   └── 后端接口
+│   │       ├── GET /api/student/mock-interviews（历史）
+│   │       └── POST /api/student/ai-interview（AI面试）
+│   │
+│   ├── 7.职业测评模块
+│   │   ├── 测评入口页：pages/career-test/index.tsx
+│   │   │   ├── 霍兰德职业兴趣测试入口
+│   │   │   ├── MBTI性格测试入口
+│   │   │   └── 历史测评记录
+│   │   ├── 霍兰德测试页：pages/career-test/holland/index.tsx
+│   │   │   ├── 测试题目展示
+│   │   │   ├── 答题进度显示
+│   │   │   └── 提交答案
+│   │   ├── MBTI测试页：pages/career-test/mbti/index.tsx
+│   │   │   ├── 测试题目展示
+│   │   │   ├── 答题进度显示
+│   │   │   └── 提交答案
+│   │   ├── 测评结果页：pages/career-test/result/index.tsx
+│   │   │   ├── 性格类型解析
+│   │   │   ├── 职业兴趣代码
+│   │   │   └── 详细分析报告
+│   │   ├── 职业推荐页：pages/career-test/recommendations/index.tsx
+│   │   │   ├── 推荐职业列表
+│   │   │   ├── 匹配度评分
+│   │   │   └── 相关岗位推荐
+│   │   └── 后端接口
+│   │       ├── GET /api/student/career-test/holland/questions
+│   │       ├── POST /api/student/career-test/holland/submit
+│   │       ├── GET /api/student/career-test/mbti/questions
+│   │       └── POST /api/student/career-test/mbti/submit
+│   │
+│   ├── 8.就业协议模块
+│   │   ├── 协议列表页：pages/agreement/index.tsx
+│   │   │   ├── 我的协议列表
+│   │   │   ├── 协议状态筛选
+│   │   │   └── 待签署提醒
+│   │   ├── 协议详情页：pages/agreement-detail/index.tsx
+│   │   │   ├── 协议信息展示
+│   │   │   ├── 企业信息
+│   │   │   ├── 在线签署
+│   │   │   └── 签署历史
+│   │   └── 后端接口：GET/POST /api/student/agreements
+│   │
+│   ├── 9.数据中心模块
+│   │   ├── 数据中心页：pages/data-center/index.tsx
+│   │   │   ├── 投递统计图表
+│   │   │   ├── 面试统计图表
+│   │   │   ├── 求职进度看板
+│   │   │   └── 就业趋势分析
+│   │   └── 后端接口：GET /api/student/data-center
+│   │
+│   ├── 10.职业规划模块
+│   │   ├── 职业规划页：pages/career-plan/index.tsx
+│   │   │   ├── AI职业规划建议
+│   │   │   ├── 目标设定
+│   │   │   ├── 技能提升计划
+│   │   │   └── 学习资源推荐
+│   │   └── 后端接口：POST /api/student/ai-assist/career-planning
+│   │
+│   ├── 11.就业资源模块
+│   │   ├── 资源列表页：pages/resources/index.tsx
+│   │   │   ├── 就业政策解读
+│   │   │   ├── 求职技巧文章
+│   │   │   ├── 面试题库
+│   │   │   └── 学习资料下载
+│   │   └── 后端接口：GET /api/student/resources
+│   │
+│   ├── 12.校友圈模块
+│   │   ├── 校友列表页：pages/alumni/index.tsx
+│   │   │   ├── 校友列表
+│   │   │   ├── 行业分布
+│   │   │   └── 搜索筛选
+│   │   ├── 校友详情页：pages/alumni-detail/index.tsx
+│   │   │   ├── 校友信息
+│   │   │   ├── 工作经历
+│   │   │   └── 联系方式（脱敏）
+│   │   └── 后端接口：GET /api/student/alumni
+│   │
+│   ├── 13.投递管理模块
+│   │   ├── 投递列表页：pages/applications/index.tsx
+│   │   │   ├── 全部投递记录
+│   │   │   ├── 状态筛选（待查看/已查看/面试邀约/已拒绝）
+│   │   │   └── 投递详情
+│   │   ├── 投递增强页：pages/applications-enhanced/index.tsx
+│   │   │   ├── 高级筛选
+│   │   │   ├── 批量操作
+│   │   │   └── 数据导出
+│   │   └── 后端接口：GET /api/applications
+│   │
+│   ├── 14.消息模块
+│   │   ├── 消息列表页：pages/student/messages/index.tsx
+│   │   │   ├── 系统通知
+│   │   │   ├── 面试邀请
+│   │   │   ├── 投递反馈
+│   │   │   └── 未读消息统计
+│   │   └── 后端接口：GET /api/student/messages
+│   │
+│   └── 15.个人中心模块
+│       ├── 个人信息页：pages/student/profile/index.tsx
+│       │   ├── 头像昵称
+│       │   ├── 基本信息
+│       │   ├── 求职状态
+│       │   └── 账号设置
+│       └── 后端接口
+│           ├── GET /api/student/profile
+│           └── PUT /api/student/profile
+│
+├── 二、企业端（packageEnterprise）- 小程序独立端
+│   │
+│   │  【说明】企业端小程序独立运行，TabBar：首页 | 岗位 | 简历 | 我的
+│   │
+│   ├── 1.首页模块
+│   │   ├── 首页：pages/index/index.tsx
+│   │   │   ├── 数据概览卡片
+│   │   │   │   ├── 发布岗位数
+│   │   │   │   ├── 收到简历数
+│   │   │   │   ├── 待处理投递数
+│   │   │   │   └── 已安排面试数
+│   │   │   ├── 待办事项
+│   │   │   │   ├── 待审核岗位
+│   │   │   │   ├── 待处理简历
+│   │   │   │   └── 即将到来的面试
+│   │   │   └── 推荐人才
+│   │   │       ├── AI匹配推荐
+│   │   │       └── 快速查看简历
+│   │   └── 后端接口：GET /api/enterprise/dashboard
+│   │
+│   ├── 2.岗位管理模块
+│   │   ├── 岗位列表页：pages/job-list/index.tsx
+│   │   │   ├── 岗位列表
+│   │   │   ├── 状态筛选（草稿/待审核/已上线/已下线）
+│   │   │   └── 操作按钮
+│   │   ├── 创建岗位页：pages/job-create/index.tsx
+│   │   │   ├── 基本信息
+│   │   │   │   ├── 岗位名称
+│   │   │   │   ├── 岗位类别（动态配置）
+│   │   │   │   ├── 岗位类型（全职/实习/兼职）
+│   │   │   │   └── 招聘人数
+│   │   │   ├── 薪资福利
+│   │   │   │   ├── 薪资范围（最低-最高）
+│   │   │   │   ├── 薪资类型（月薪/日薪/年薪）
+│   │   │   │   └── 福利待遇
+│   │   │   ├── 工作地点
+│   │   │   │   ├── 省份选择
+│   │   │   │   ├── 城市选择
+│   │   │   │   └── 详细地址
+│   │   │   ├── 要求设置
+│   │   │   │   ├── 学历要求
+│   │   │   │   ├── 经验要求
+│   │   │   │   └── 截止日期
+│   │   │   └── 岗位描述
+│   │   │       ├── 职位描述
+│   │   │       └── 任职要求
+│   │   ├── 岗位详情页：pages/job-detail/index.tsx
+│   │   │   ├── 岗位信息展示
+│   │   │   ├── 投递统计
+│   │   │   └── 操作按钮
+│   │   ├── 编辑岗位页：pages/job-edit/index.tsx
+│   │   └── 后端接口
+│   │       ├── GET /api/enterprise/jobs（列表）
+│   │       ├── GET /api/enterprise/jobs/stats（统计）
+│   │       ├── POST /api/enterprise/jobs（创建）
+│   │       ├── PUT /api/enterprise/jobs/:id（更新）
+│   │       ├── POST /api/enterprise/jobs/:id/submit（提交审核）
+│   │       ├── POST /api/enterprise/jobs/:id/online（上线）
+│   │       └── POST /api/enterprise/jobs/:id/offline（下线）
+│   │
+│   ├── 3.简历管理模块
+│   │   ├── 收到的简历页：pages/resume-list/index.tsx
+│   │   │   ├── 简历列表
+│   │   │   ├── 筛选条件
+│   │   │   │   ├── 岗位筛选
+│   │   │   │   ├── 状态筛选
+│   │   │   │   └── 时间筛选
+│   │   │   └── 操作按钮
+│   │   ├── 简历详情页：pages/resume-detail/index.tsx
+│   │   │   ├── 简历内容展示
+│   │   │   ├── 状态更新
+│   │   │   └── 面试邀请按钮
+│   │   ├── 批量下载页：pages/resume-batch-download/index.tsx
+│   │   │   ├── 批量选择简历
+│   │   │   └── 导出ZIP下载
+│   │   └── 后端接口
+│   │       ├── GET /api/enterprise/resumes（列表）
+│   │       └── PUT /api/enterprise/resumes/:id/status
+│   │
+│   ├── 4.投递管理模块
+│   │   ├── 投递列表页：pages/applications/index.tsx
+│   │   │   ├── 投递记录列表
+│   │   │   ├── 状态筛选
+│   │   │   │   ├── 待查看
+│   │   │   │   ├── 已查看
+│   │   │   │   ├── 面试邀约
+│   │   │   │   ├── 已录用
+│   │   │   │   └── 已拒绝
+│   │   │   └── 批量操作
+│   │   └── 后端接口：GET /api/applications
+│   │
+│   ├── 5.面试管理模块
+│   │   ├── 面试安排页：pages/interview-arrange/index.tsx
+│   │   │   ├── 选择候选人
+│   │   │   ├── 设置面试时间
+│   │   │   ├── 选择面试方式
+│   │   │   │   ├── 线下面试
+│   │   │   │   ├── 视频面试
+│   │   │   │   └── 电话面试
+│   │   │   └── 发送面试邀请
+│   │   ├── 面试日程页：pages/interview-schedule/index.tsx
+│   │   │   ├── 日历视图
+│   │   │   ├── 时间轴视图
+│   │   │   └── 面试详情
+│   │   ├── 面试评价页：pages/interview-evaluate/index.tsx
+│   │   │   ├── 评价表单
+│   │   │   ├── 评分项
+│   │   │   └── 录用/拒绝决策
+│   │   └── 后端接口
+│   │       ├── GET /api/enterprise/interviews
+│   │       ├── POST /api/enterprise/interviews
+│   │       └── PUT /api/enterprise/interviews/:id
+│   │
+│   ├── 6.AI智能功能模块
+│   │   ├── AI JD生成助手：pages/ai-jd-assistant/index.tsx
+│   │   │   ├── 输入岗位基本信息
+│   │   │   ├── AI生成岗位描述
+│   │   │   ├── 编辑优化
+│   │   │   └── 一键创建岗位
+│   │   ├── JD助手页：pages/jd-assistant/index.tsx
+│   │   │   ├── 智能JD生成
+│   │   │   └── JD优化建议
+│   │   ├── AI简历筛选页：pages/ai-screen/index.tsx
+│   │   │   ├── 设置筛选条件
+│   │   │   │   ├── 学历要求
+│   │   │   │   ├── 经验要求
+│   │   │   │   ├── 技能关键词
+│   │   │   │   └── 最低匹配分
+│   │   │   ├── AI自动评分
+│   │   │   ├── 推荐候选人列表
+│   │   │   └── 一键邀请面试
+│   │   ├── 筛选历史页：pages/ai-screen-history/index.tsx
+│   │   │   ├── 历史筛选记录
+│   │   │   └── 筛选条件复用
+│   │   ├── AI面试助手：pages/ai-interview/index.tsx
+│   │   │   ├── AI生成面试问题
+│   │   │   ├── 问题分类
+│   │   │   │   ├── 专业能力题
+│   │   │   │   ├── 软技能题
+│   │   │   │   └── 情景题
+│   │   │   └── 难度调节
+│   │   ├── 人才匹配页：pages/match/index.tsx
+│   │   │   ├── 岗位人才匹配
+│   │   │   ├── 匹配度排序
+│   │   │   └── 推荐人才列表
+│   │   └── 后端接口
+│   │       ├── POST /api/enterprise/ai/screen（AI筛选）
+│   │       ├── POST /api/enterprise/ai/interview-questions
+│   │       ├── POST /api/enterprise/ai/match-candidates
+│   │       └── POST /api/enterprise/jd/generate（JD生成）
+│   │
+│   ├── 7.招聘会模块
+│   │   ├── 招聘会列表页：pages/jobfair-list/index.tsx
+│   │   │   ├── 可报名招聘会
+│   │   │   ├── 已报名招聘会
+│   │   │   └── 报名状态
+│   │   ├── 招聘会详情页：pages/jobfair-detail/index.tsx
+│   │   │   ├── 招聘会信息
+│   │   │   ├── 报名参展
+│   │   │   └── 展位选择
+│   │   └── 后端接口
+│   │       ├── GET /api/enterprise/jobfairs
+│   │       └── POST /api/enterprise/jobfairs/:id/apply
+│   │
+│   ├── 8.校招宣讲模块
+│   │   ├── 宣讲会列表页：pages/campus/index.tsx
+│   │   │   ├── 宣讲会列表
+│   │   │   ├── 状态筛选
+│   │   │   └── 报名人数统计
+│   │   ├── 创建宣讲会页：pages/campus-create/index.tsx
+│   │   │   ├── 宣讲会信息填写
+│   │   │   ├── 时间地点设置
+│   │   │   └── 发布宣讲会
+│   │   ├── 宣讲会详情页：pages/campus-detail/index.tsx
+│   │   │   ├── 宣讲会详情
+│   │   │   ├── 报名学生列表
+│   │   │   └── 签到管理
+│   │   └── 后端接口
+│   │       ├── GET /api/enterprise/campus
+│   │       ├── POST /api/enterprise/campus
+│   │       └── GET /api/enterprise/campus/:id
+│   │
+│   ├── 9.就业协议模块
+│   │   ├── 协议列表页：pages/agreements/index.tsx
+│   │   │   ├── 发出的协议
+│   │   │   ├── 协议状态
+│   │   │   └── 签署进度
+│   │   ├── 协议详情页：pages/agreement-detail/index.tsx
+│   │   │   ├── 协议内容
+│   │   │   ├── 学生信息
+│   │   │   └── 签署操作
+│   │   └── 后端接口：GET/POST /api/company/agreements
+│   │
+│   ├── 10.收藏人才模块
+│   │   ├── 收藏夹页：pages/favorites/index.tsx
+│   │   │   ├── 收藏的人才列表
+│   │   │   ├── 备注信息
+│   │   │   └── 快速邀请面试
+│   │   └── 后端接口：GET/POST /api/enterprise/favorites
+│   │
+│   ├── 11.企业认证模块
+│   │   ├── 认证页：pages/certification/index.tsx
+│   │   │   ├── 企业资质上传
+│   │   │   │   ├── 营业执照
+│   │   │   │   ├── 组织机构代码证
+│   │   │   │   └── 其他证明材料
+│   │   │   ├── 认证状态查询
+│   │   │   └── 重新提交认证
+│   │   └── 后端接口：POST /api/enterprise/certification
+│   │
+│   ├── 12.企业信息模块
+│   │   ├── 企业信息页：pages/company-info/index.tsx
+│   │   │   ├── 企业基本信息
+│   │   │   │   ├── 企业名称
+│   │   │   │   ├── 企业Logo
+│   │   │   │   ├── 企业规模
+│   │   │   │   ├── 所属行业
+│   │   │   │   └── 企业简介
+│   │   │   ├── 企业相册
+│   │   │   │   ├── 企业环境照片
+│   │   │   │   └── 团队活动照片
+│   │   │   └── 联系方式
+│   │   │       ├── 联系人
+│   │   │       ├── 联系电话
+│   │   │       └── 企业邮箱
+│   │   └── 后端接口
+│   │       ├── GET /api/enterprise/profile
+│   │       └── PUT /api/enterprise/profile
+│   │
+│   ├── 13.消息模块
+│   │   ├── 消息列表页：pages/messages/index.tsx
+│   │   │   ├── 系统通知
+│   │   │   ├── 投递通知
+│   │   │   └── 面试通知
+│   │   └── 后端接口：GET /api/enterprise/messages
+│   │
+│   ├── 14.个人中心模块
+│   │   ├── 个人信息页：pages/profile/index.tsx
+│   │   │   ├── 账号信息
+│   │   │   ├── 安全设置
+│   │   │   └── 绑定手机
+│   │   ├── 账号设置页：pages/account-settings/index.tsx
+│   │   │   ├── 修改密码
+│   │   │   ├── 绑定邮箱
+│   │   │   └── 通知设置
+│   │   └── 帮助中心页：pages/help-center/index.tsx
+│   │       ├── 常见问题
+│   │       ├── 使用指南
+│   │       └── 联系客服
+│   │
+│   └── 15.后端总接口
+│       ├── GET /api/enterprise（企业信息）
+│       └── PUT /api/enterprise（更新企业信息）
+│
+├── 三、学院端（packageCollege）- 小程序独立端
+│   │
+│   │  【说明】学院端小程序独立运行，TabBar：首页 | 招聘会 | 学生 | 我的
+│   │
+│   ├── 1.首页模块
+│   │   ├── 首页：pages/index/index.tsx
+│   │   │   ├── 数据概览
+│   │   │   │   ├── 学院就业率
+│   │   │   │   ├── 学生总数
+│   │   │   │   ├── 已就业人数
+│   │   │   │   └── 待就业人数
+│   │   │   ├── 待办事项
+│   │   │   │   ├── 待审核招聘会
+│   │   │   │   ├── 待处理材料
+│   │   │   │   └── 待确认学生
+│   │   │   └── 快捷入口
+│   │   │       ├── 发布招聘会
+│   │   │       ├── 学生管理
+│   │   │       └── 数据统计
+│   │   └── 后端接口：GET /api/college/dashboard
+│   │
+│   ├── 2.招聘会管理模块
+│   │   ├── 招聘会列表页：pages/jobfair-list/index.tsx
+│   │   │   ├── 招聘会列表
+│   │   │   ├── 状态筛选
+│   │   │   │   ├── 草稿
+│   │   │   │   ├── 待审核
+│   │   │   │   ├── 已发布
+│   │   │   │   ├── 进行中
+│   │   │   │   └── 已结束
+│   │   │   └── 操作按钮
+│   │   ├── 创建招聘会页：pages/jobfair-create/index.tsx
+│   │   │   ├── 基本信息
+│   │   │   │   ├── 招聘会名称
+│   │   │   │   ├── 招聘会类型
+│   │   │   │   │   ├── 综合双选会
+│   │   │   │   │   ├── 行业专场
+│   │   │   │   │   ├── 学院专场
+│   │   │   │   │   ├── 企业专场
+│   │   │   │   │   ├── 实习专场
+│   │   │   │   │   ├── 基层项目专场
+│   │   │   │   │   └── 线上云招聘会
+│   │   │   │   └── 举办形式
+│   │   │   │       ├── 线下举办
+│   │   │   │       ├── 线上举办
+│   │   │   │       └── 混合举办
+│   │   │   ├── 时间地点
+│   │   │   │   ├── 开始时间
+│   │   │   │   ├── 结束时间
+│   │   │   │   ├── 举办地点
+│   │   │   │   └── 线上链接（线上招聘会）
+│   │   │   ├── 主办信息
+│   │   │   │   ├── 主办方
+│   │   │   │   ├── 承办方
+│   │   │   │   └── 联系信息
+│   │   │   ├── 招募设置
+│   │   │   │   ├── 预计企业数量
+│   │   │   │   ├── 预计岗位数量
+│   │   │   │   ├── 最大展位数
+│   │   │   │   ├── 企业报名开始时间
+│   │   │   │   ├── 企业报名截止时间
+│   │   │   │   └── 是否需要审核企业
+│   │   │   └── 面向对象
+│   │   │       ├── 全体毕业生
+│   │   │       ├── 研究生
+│   │   │       ├── 本科生
+│   │   │       └── 特定学院/专业
+│   │   ├── 招聘会详情页：pages/jobfair-detail/index.tsx
+│   │   │   ├── 招聘会信息
+│   │   │   ├── 参展企业列表
+│   │   │   ├── 预约学生列表
+│   │   │   └── 招聘会统计
+│   │   └── 后端接口
+│   │       ├── GET /api/college/jobfairs（列表）
+│   │       ├── POST /api/college/jobfairs（创建）
+│   │       ├── PUT /api/college/jobfairs/:id（更新）
+│   │       ├── POST /api/college/jobfairs/:id/publish（发布）
+│   │       └── POST /api/college/jobfairs/:id/cancel（取消）
+│   │
+│   ├── 3.学生管理模块
+│   │   ├── 学生列表页：pages/students/index.tsx
+│   │   │   ├── 学生列表
+│   │   │   ├── 筛选条件
+│   │   │   │   ├── 专业筛选
+│   │   │   │   ├── 年级筛选
+│   │   │   │   ├── 就业状态筛选
+│   │   │   │   └── 关键词搜索
+│   │   │   └── 批量操作
+│   │   ├── 学生详情页：pages/student-detail/index.tsx
+│   │   │   ├── 学生基本信息
+│   │   │   ├── 简历信息
+│   │   │   ├── 投递记录
+│   │   │   └── 就业状态跟踪
+│   │   ├── 学生导入页：pages/student-import/index.tsx
+│   │   │   ├── 下载导入模板
+│   │   │   ├── 上传Excel文件
+│   │   │   ├── 数据预览确认
+│   │   │   └── 导入结果反馈
+│   │   └── 后端接口
+│   │       ├── GET /api/college/students
+│   │       ├── GET /api/college/students/:id
+│   │       └── POST /api/college/students/import
+│   │
+│   ├── 4.数据统计模块
+│   │   ├── 统计页：pages/statistics/index.tsx
+│   │   │   ├── 就业率统计
+│   │   │   │   ├── 总体就业率
+│   │   │   │   ├── 各专业就业率
+│   │   │   │   └── 就业率趋势图
+│   │   │   ├── 毕业去向统计
+│   │   │   │   ├── 就业去向分布
+│   │   │   │   ├── 行业分布
+│   │   │   │   └── 地区分布
+│   │   │   └── 薪资统计
+│   │   │       ├── 平均薪资
+│   │   │       └── 薪资分布
+│   │   └── 后端接口：GET /api/college/statistics
+│   │
+│   ├── 5.材料管理模块
+│   │   ├── 材料列表页：pages/materials/index.tsx
+│   │   │   ├── 材料列表
+│   │   │   ├── 状态筛选
+│   │   │   │   ├── 待审核
+│   │   │   │   ├── 已通过
+│   │   │   │   └── 已驳回
+│   │   │   └── 材料类型
+│   │   │       ├── 就业推荐表
+│   │   │       ├── 三方协议
+│   │   │       └── 其他证明材料
+│   │   ├── 材料详情页：pages/material-detail/index.tsx
+│   │   │   ├── 材料内容展示
+│   │   │   ├── 审核操作
+│   │   │   └── 审核意见填写
+│   │   └── 后端接口
+│   │       ├── GET /api/college/materials
+│   │       └── PUT /api/college/materials/:id/audit
+│   │
+│   ├── 6.工作流模块
+│   │   ├── 工作流列表页：pages/workflow/index.tsx
+│   │   │   ├── 审批流程列表
+│   │   │   ├── 待我审批
+│   │   │   └── 已处理审批
+│   │   ├── 工作流详情页：pages/workflow-detail/index.tsx
+│   │   │   ├── 流程详情
+│   │   │   ├── 审批记录
+│   │   │   └── 审批操作
+│   │   └── 后端接口：GET/POST /api/college/workflow
+│   │
+│   ├── 7.消息模块
+│   │   ├── 消息列表页：pages/messages/index.tsx
+│   │   │   ├── 系统通知
+│   │   │   ├── 审批通知
+│   │   │   └── 学生动态通知
+│   │   └── 后端接口：GET /api/college/messages
+│   │
+│   └── 8.个人中心模块
+│       ├── 个人信息页：pages/profile/index.tsx
+│       ├── 账号设置页：pages/account-settings/index.tsx
+│       └── 帮助中心页：pages/help-center/index.tsx
+│
+├── 四、招就处端（packageAdmin）- 小程序独立端 + PC管理后台
+│   │
+│   │  【说明】招就处端有两套入口：
+│   │  1. 小程序端：现场大屏、招聘会工作台等移动办公功能
+│   │  2. PC管理后台：/api/admin-html 完整管理功能（独立访问）
+│   │
+│   ├── 1.首页模块
+│   │   ├── 首页：pages/index/index.tsx
+│   │   │   ├── 数据概览
+│   │   │   │   ├── 全校就业率
+│   │   │   │   ├── 企业总数
+│   │   │   │   ├── 招聘会总数
+│   │   │   │   └── 岗位总数
+│   │   │   ├── 今日动态
+│   │   │   │   ├── 新增企业数
+│   │   │   │   ├── 新增岗位数
+│   │   │   │   └── 新增投递数
+│   │   │   ├── 待办事项
+│   │   │   │   ├── 待审核企业
+│   │   │   │   ├── 待审核岗位
+│   │   │   │   └── 待处理投诉
+│   │   │   └── 快捷入口
+│   │   │       ├── 企业管理
+│   │   │       ├── 招聘会管理
+│   │   │       ├── 学生管理
+│   │   │       └── 数据报表
+│   │   └── 后端接口：GET /api/admin/dashboard
+│   │
+│   ├── 2.企业管理模块
+│   │   ├── 企业列表页：pages/enterprises/index.tsx
+│   │   │   ├── 企业列表
+│   │   │   ├── 筛选条件
+│   │   │   │   ├── 认证状态
+│   │   │   │   ├── 行业类型
+│   │   │   │   └── 企业规模
+│   │   │   └── 操作按钮
+│   │   ├── 企业详情页：pages/enterprise-detail/index.tsx
+│   │   │   ├── 企业基本信息
+│   │   │   ├── 认证信息
+│   │   │   ├── 发布岗位列表
+│   │   │   ├── 参会记录
+│   │   │   └── 审核操作
+│   │   └── 后端接口
+│   │       ├── GET /api/admin/enterprises
+│   │       ├── GET /api/admin/enterprises/:id
+│   │       └── PUT /api/admin/enterprises/:id/audit
+│   │
+│   ├── 3.招聘会管理模块
+│   │   ├── 招聘会列表页：pages/jobfairs/index.tsx
+│   │   │   ├── 招聘会列表
+│   │   │   ├── 状态筛选
+│   │   │   │   ├── 待审核
+│   │   │   │   ├── 已发布
+│   │   │   │   ├── 报名中
+│   │   │   │   ├── 进行中
+│   │   │   │   ├── 已结束
+│   │   │   │   └── 已取消
+│   │   │   └── 操作按钮
+│   │   ├── 创建招聘会页：pages/jobfair-create/index.tsx
+│   │   │   ├── 招聘会基本信息
+│   │   │   ├── 时间地点设置
+│   │   │   ├── 企业招募设置
+│   │   │   └── 发布审核
+│   │   ├── 招聘会详情页：pages/jobfair-detail/index.tsx
+│   │   │   ├── 招聘会详情信息
+│   │   │   ├── 参展企业列表
+│   │   │   ├── 预约学生统计
+│   │   │   └── 数据分析
+│   │   ├── 展位分配页：pages/booth-assign/index.tsx
+│   │   │   ├── 展位地图编辑
+│   │   │   ├── 企业展位分配
+│   │   │   └── 批量分配
+│   │   ├── 招聘会工作台：pages/jobfair-workspace/index.tsx
+│   │   │   ├── 招聘会运营数据
+│   │   │   ├── 现场签到统计
+│   │   │   └── 实时动态
+│   │   ├── 现场大屏：pages/onsite-dashboard/index.tsx
+│   │   │   ├── 数据可视化大屏
+│   │   │   ├── 参会人数统计
+│   │   │   └── 企业热度排行
+│   │   └── 后端接口
+│   │       ├── GET /api/admin/jobfairs
+│   │       ├── GET /api/admin/jobfairs/statistics
+│   │       ├── POST /api/admin/jobfairs
+│   │       ├── PUT /api/admin/jobfairs/:id
+│   │       ├── POST /api/admin/jobfairs/:id/publish
+│   │       ├── POST /api/admin/jobfairs/:id/audit
+│   │       └── POST /api/admin/jobfairs/:id/cancel
+│   │
+│   ├── 4.学生管理模块
+│   │   ├── 学生列表页：pages/students/index.tsx
+│   │   │   ├── 全校学生列表
+│   │   │   ├── 多维度筛选
+│   │   │   │   ├── 学院筛选
+│   │   │   │   ├── 专业筛选
+│   │   │   │   ├── 年级筛选
+│   │   │   │   └── 就业状态筛选
+│   │   │   └── 批量操作
+│   │   ├── 学生详情页：pages/student-detail/index.tsx
+│   │   │   ├── 学生详细信息
+│   │   │   ├── 就业跟踪记录
+│   │   │   └── 操作记录
+│   │   └── 后端接口
+│   │       ├── GET /api/admin/students
+│   │       └── GET /api/admin/students/:id
+│   │
+│   ├── 5.学院管理模块
+│   │   ├── 学院列表页：pages/colleges/index.tsx
+│   │   │   ├── 学院列表
+│   │   │   ├── 学院就业率
+│   │   │   └── 操作按钮
+│   │   └── 后端接口：GET /api/admin/colleges
+│   │
+│   ├── 6.AI智能审核模块
+│   │   ├── AI审核中心页：pages/audit/index.tsx
+│   │   │   ├── 统计卡片
+│   │   │   │   ├── 待审核数量
+│   │   │   │   ├── 今日审核数
+│   │   │   │   └── 自动通过率
+│   │   │   ├── AI效率概览
+│   │   │   │   ├── 置信度分布图
+│   │   │   │   ├── 风险预警列表
+│   │   │   │   └── 审核效率统计
+│   │   │   └── 审核列表
+│   │   │       ├── 企业审核列表
+│   │   │       ├── 岗位审核列表
+│   │   │       └── 材料审核列表
+│   │   ├── AI岗位审核页：pages/job-audit/index.tsx
+│   │   │   ├── 岗位信息展示
+│   │   │   ├── AI审核结果
+│   │   │   │   ├── 综合评分
+│   │   │   │   ├── 薪资合理性分析
+│   │   │   │   ├── 技能要求分析
+│   │   │   │   └── 敏感词检测
+│   │   │   ├── 置信度展示
+│   │   │   │   ├── 高置信度（自动通过）
+│   │   │   │   ├── 中置信度（人工复核）
+│   │   │   │   └── 低置信度（建议驳回）
+│   │   │   └── 审核操作
+│   │   │       ├── 通过审核
+│   │   │       ├── 驳回审核
+│   │   │       └── 批量审核
+│   │   └── 后端接口
+│   │       ├── GET /api/admin/jobs（岗位审核）
+│   │       └── POST /api/admin/jobs/:id/audit
+│   │
+│   ├── 7.数据报表模块
+│   │   ├── 报表中心页：pages/reports/index.tsx
+│   │   │   ├── 报表分类
+│   │   │   └── 最近报表
+│   │   ├── 就业率报表页：pages/reports/employment-rate/index.tsx
+│   │   │   ├── 就业率趋势图
+│   │   │   ├── 各学院就业率对比
+│   │   │   └── 各专业就业率详情
+│   │   ├── 企业统计报表页：pages/reports/enterprise-stats/index.tsx
+│   │   │   ├── 企业数量统计
+│   │   │   ├── 行业分布图
+│   │   │   └── 企业活跃度分析
+│   │   ├── 毕业去向报表页：pages/reports/graduate-destination/index.tsx
+│   │   │   ├── 去向分布饼图
+│   │   │   ├── 地区流向统计
+│   │   │   └── 行业分布统计
+│   │   ├── 薪资统计报表页：pages/reports/salary-stats/index.tsx
+│   │   │   ├── 平均薪资趋势
+│   │   │   ├── 薪资分布图
+│   │   │   └── 各专业薪资对比
+│   │   ├── 招聘会总结报表页：pages/reports/jobfair-summary/index.tsx
+│   │   │   ├── 招聘会数据汇总
+│   │   │   ├── 参会效果分析
+│   │   │   └── 企业反馈统计
+│   │   ├── 学生详情报表页：pages/reports/student-detail/index.tsx
+│   │   │   ├── 学生就业明细
+│   │   │   └── 就业进度跟踪
+│   │   └── 后端接口：GET /api/admin/reports/*
+│   │
+│   ├── 8.数据统计模块
+│   │   ├── 统计页：pages/statistics/index.tsx
+│   │   │   ├── 就业率统计
+│   │   │   ├── 企业数据统计
+│   │   │   ├── 岗位数据统计
+│   │   │   └── 招聘会数据统计
+│   │   └── 后端接口：GET /api/admin/statistics
+│   │
+│   ├── 9.系统管理模块
+│   │   ├── 系统配置页：pages/system-config/index.tsx
+│   │   │   ├── 基础配置
+│   │   │   │   ├── 平台名称设置
+│   │   │   │   ├── Logo设置
+│   │   │   │   └── 联系信息
+│   │   │   ├── 业务配置
+│   │   │   │   ├── 岗位类型配置
+│   │   │   │   ├── 薪资类型配置
+│   │   │   │   ├── 行业类型配置
+│   │   │   │   └── 学历要求配置
+│   │   │   └── 审核配置
+│   │   │       ├── 自动审核规则
+│   │   │       ├── 置信度阈值设置
+│   │   │       └── 风险预警规则
+│   │   ├── 选项配置页：pages/option-config/index.tsx
+│   │   │   ├── 下拉选项管理
+│   │   │   ├── 字典数据维护
+│   │   │   └── 枚举值配置
+│   │   ├── 权限管理页：pages/permission/index.tsx
+│   │   │   ├── 角色列表
+│   │   │   ├── 权限分配
+│   │   │   └── 用户角色管理
+│   │   ├── 角色编辑页：pages/role-edit/index.tsx
+│   │   │   ├── 角色信息编辑
+│   │   │   └── 权限树选择
+│   │   └── 后端接口
+│   │       ├── GET/PUT /api/system-config
+│   │       └── GET/POST /api/admin/permissions
+│   │
+│   ├── 10.数据管理模块
+│   │   ├── 数据导入页：pages/data-import/index.tsx
+│   │   │   ├── 学生数据导入
+│   │   │   ├── 企业数据导入
+│   │   │   └── 导入记录查询
+│   │   ├── 数据质量页：pages/data-quality/index.tsx
+│   │   │   ├── 数据完整性检查
+│   │   │   ├── 数据异常列表
+│   │   │   └── 数据修复建议
+│   │   ├── 备份管理页：pages/backup/index.tsx
+│   │   │   ├── 备份列表
+│   │   │   ├── 创建备份
+│   │   │   └── 恢复数据
+│   │   └── 后端接口
+│   │       ├── POST /api/admin/import
+│   │       ├── GET /api/admin/data-quality
+│   │       └── GET/POST /api/admin/backup
+│   │
+│   ├── 11.黑名单管理模块
+│   │   ├── 黑名单列表页：pages/blacklist/index.tsx
+│   │   │   ├── 黑名单企业列表
+│   │   │   ├── 加入黑名单原因
+│   │   │   └── 移出黑名单
+│   │   └── 后端接口：GET/POST /api/admin/blacklist
+│   │
+│   ├── 12.日志管理模块
+│   │   ├── 日志列表页：pages/logs/index.tsx
+│   │   │   ├── 操作日志列表
+│   │   │   ├── 日志筛选
+│   │   │   │   ├── 时间范围
+│   │   │   │   ├── 操作类型
+│   │   │   │   └── 操作用户
+│   │   │   └── 日志详情
+│   │   └── 后端接口：GET /api/admin/logs
+│   │
+│   ├── 13.消息管理模块
+│   │   ├── 消息列表页：pages/messages/index.tsx
+│   │   │   ├── 消息列表
+│   │   │   ├── 消息类型筛选
+│   │   │   └── 批量发送
+│   │   ├── 消息详情页：pages/message-detail/index.tsx
+│   │   │   ├── 消息内容
+│   │   │   └── 发送记录
+│   │   └── 后端接口：GET/POST /api/admin/messages
+│   │
+│   ├── 14.通知公告模块
+│   │   ├── 通知发布页：pages/notice-publish/index.tsx
+│   │   │   ├── 创建通知
+│   │   │   ├── 选择接收对象
+│   │   │   │   ├── 全体学生
+│   │   │   │   ├── 指定学院
+│   │   │   │   ├── 指定专业
+│   │   │   │   └── 企业用户
+│   │   │   └── 发布通知
+│   │   └── 后端接口：GET/POST /api/admin/notices
+│   │
+│   ├── 15.导出中心模块
+│   │   ├── 导出中心页：pages/export-center/index.tsx
+│   │   │   ├── 导出任务列表
+│   │   │   ├── 导出记录
+│   │   │   └── 下载文件
+│   │   └── 后端接口：GET /api/admin/export
+│   │
+│   └── 16.个人中心模块
+│       └── 个人信息页：pages/profile/index.tsx
+│
+├── 五、公共模块
+│   ├── 1.登录模块
+│   │   ├── 登录页：pages/login/index.tsx
+│   │   │   ├── 微信一键登录
+│   │   │   ├── 账号密码登录
+│   │   │   └── 登录状态保持
+│   │   └── 后端接口
+│   │       ├── POST /api/auth/wx-login
+│   │       ├── POST /api/auth/login
+│   │       └── GET /api/auth/me
+│   │
+│   ├── 2.角色选择模块
+│   │   ├── 角色选择页：pages/role/index.tsx
+│   │   │   ├── 学生入口
+│   │   │   ├── 企业入口
+│   │   │   ├── 学院入口
+│   │   │   ├── 招就处入口
+│   │   │   └── 教育厅入口
+│   │   └── 角色权限判断
+│   │
+│   ├── 3.帮助中心模块
+│   │   ├── 帮助中心页：各个端均有
+│   │   │   ├── 常见问题FAQ
+│   │   │   ├── 使用指南
+│   │   │   └── 联系客服
+│   │   └── 后端接口：GET /api/help
+│   │
+│   └── 4.消息中心模块
+│       ├── 系统通知
+│       ├── 业务提醒
+│       └── 未读消息计数
+│
+├── 六、后端API模块汇总
+│   ├── 认证模块（auth）
+│   │   ├── POST /api/auth/wx-login（微信登录）
+│   │   ├── POST /api/auth/login（账号登录）
+│   │   ├── GET /api/auth/me（获取当前用户）
+│   │   └── PUT /api/auth/profile（更新用户信息）
+│   │
+│   ├── 学生模块
+│   │   ├── 学生首页（student/home）
+│   │   ├── 学生简历（student/resumes）
+│   │   ├── 学生岗位（student/jobs）
+│   │   ├── 学生招聘会（student/jobfairs）
+│   │   ├── 学生消息（student/messages）
+│   │   ├── 学生档案（student/profile）
+│   │   ├── 学生收藏（student/favorites）
+│   │   ├── 学生校友（student/alumni）
+│   │   ├── 学生资源（student/resources）
+│   │   ├── 学生数据中心（student/data-center）
+│   │   ├── 学生协议（student/agreements）
+│   │   ├── 学生面试（student/mock-interviews, student/ai-interview）
+│   │   ├── 学生职业测评（student/career-test）
+│   │   └── 学生AI辅助（student/ai-assist）
+│   │
+│   ├── 企业模块
+│   │   ├── 企业信息（enterprise）
+│   │   ├── 企业岗位（enterprise/jobs）
+│   │   ├── 企业简历（enterprise/resumes）
+│   │   ├── 企业面试（enterprise/interviews）
+│   │   ├── 企业招聘会（enterprise/jobfairs）
+│   │   ├── 企业校招（enterprise/campus）
+│   │   ├── 企业档案（enterprise/profile）
+│   │   ├── 企业消息（enterprise/messages）
+│   │   ├── 企业AI（enterprise/ai）
+│   │   ├── 企业JD生成（enterprise/jd）
+│   │   ├── 企业收藏（enterprise/favorites）
+│   │   └── 企业协议（company/agreements）
+│   │
+│   ├── 学院模块
+│   │   ├── 学院招聘会（college/jobfairs）
+│   │   ├── 学院学生（college/students）
+│   │   ├── 学院统计（college/statistics）
+│   │   ├── 学院材料（college/materials）
+│   │   ├── 学院消息（college/messages）
+│   │   ├── 学院档案（college/profile）
+│   │   └── 学院工作流（college/workflow）
+│   │
+│   ├── 招就处模块
+│   │   ├── 管理首页（admin/dashboard）
+│   │   ├── 管理企业（admin/enterprises）
+│   │   ├── 管理招聘会（admin/jobfairs）
+│   │   ├── 管理学生（admin/students）
+│   │   ├── 管理学院（admin/colleges）
+│   │   ├── 管理岗位（admin/jobs）
+│   │   ├── 管理统计（admin/statistics）
+│   │   ├── 管理报表（admin/reports）
+│   │   ├── 管理日志（admin/logs）
+│   │   ├── 管理消息（admin/messages）
+│   │   ├── 管理通知（admin/notices）
+│   │   ├── 管理权限（admin/permissions）
+│   │   ├── 管理备份（admin/backup）
+│   │   ├── 管理黑名单（admin/blacklist）
+│   │   ├── 管理数据质量（admin/data-quality）
+│   │   └── 管理数据导入（admin/import）
+│   │
+│   ├── AI模块
+│   │   ├── AI对话（ai/chat）
+│   │   ├── AI简历上传解析（ai/resume/upload）
+│   │   ├── AI模型测试（ai/test-model）
+│   │   └── AI智能体测试（ai/test-agent）
+│   │
+│   └── 通用模块
+│       ├── 投递管理
+│       ├── 帮助中心
+│       ├── 报表中心
+│       └── 系统配置（system-config）
+│
+└── 七、技术特性
+    ├── 1.AI能力集成
+    │   ├── 豆包大模型（Doubao/Seed）
+    │   ├── DeepSeek
+    │   ├── Kimi
+    │   ├── 阿里云百炼智能体
+    │   └── 百度文心智能体
+    │
+    ├── 2.多媒体能力
+    │   ├── TTS语音合成
+    │   ├── ASR语音识别
+    │   └── 视频生成
+    │
+    ├── 3.文件处理
+    │   ├── PDF解析（pdf-parse）
+    │   ├── Word解析
+    │   └── 对象存储（S3Storage）
+    │
+    ├── 4.数据可视化
+    │   └── ECharts 5.4.3
+    │
+    ├── 5.实时通信
+    │   └── WebSocket（socket.io）
+    │
+    └── 6.安全认证
+        ├── JWT Token
+        ├── bcrypt加密
+        └── 角色权限控制
