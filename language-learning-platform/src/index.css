@@ -1,6 +1,9 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-ocean-blue: #1E88E5;
+  --color-vibrant-orange: #FF7043;
+}
 
 body {
   margin: 0;
@@ -11,16 +14,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-@layer utilities {
-  .animate-float {
-    animation: float 3s ease-in-out infinite;
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-  }
-}
-
 @keyframes float {
   0%, 100% {
     transform: translateY(0px);
@@ -28,4 +21,8 @@ body {
   50% {
     transform: translateY(-10px);
   }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
 }
