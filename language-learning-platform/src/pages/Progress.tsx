@@ -3,7 +3,7 @@ import { useAppStore } from '../stores/useAppStore';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 export default function Progress() {
-  const { user, userProgress, courses, achievements, userAchievements } = useAppStore();
+  const { userProgress, courses, achievements, userAchievements } = useAppStore();
 
   const weeklyData = [
     { day: 'Mon', minutes: 45 },

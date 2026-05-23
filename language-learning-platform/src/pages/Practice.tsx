@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, Routes, Route } from 'react-router-dom';
 import { Brain, Book, Mic, Headphones, ChevronRight, Check, X } from 'lucide-react';
-import { useAppStore } from '../stores/useAppStore';
 import { mockVocabulary, mockGrammarQuestions } from '../utils/mockData';
 
 export default function Practice() {

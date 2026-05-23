@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Users, MessageSquare, Heart, Share2, Send, Plus } from 'lucide-react';
+import { MessageSquare, Heart, Share2, Send } from 'lucide-react';
 import { useAppStore } from '../stores/useAppStore';
 
 export default function Community() {

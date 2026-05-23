@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { User, Settings, Bell, Globe, Trophy, LogOut, ChevronRight } from 'lucide-react';
+import { Settings, Bell, Globe, Trophy, LogOut, ChevronRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAppStore } from '../stores/useAppStore';
 

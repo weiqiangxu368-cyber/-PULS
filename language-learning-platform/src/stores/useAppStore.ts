@@ -30,14 +30,14 @@ export const useAppStore = create<AppState>((set) => ({
   isLoggedIn: true,
   currentLanguage: 'english',
 
-  login: async (email: string, password: string) => {
+  login: async (_email: string, _password: string) => {
     // Mock login
     await new Promise(resolve => setTimeout(resolve, 500));
     set({ isLoggedIn: true, user: mockUser });
     return true;
   },
 
-  register: async (email: string, password: string, username: string) => {
+  register: async (email: string, _password: string, username: string) => {
     // Mock register
     await new Promise(resolve => setTimeout(resolve, 500));
     const newUser = { ...mockUser, email, username };
