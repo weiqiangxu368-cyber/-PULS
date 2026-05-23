@@ -1,13 +1,327 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>language-learning-platform</title>
-  </head>
-  <body>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多语种在线学习平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    </style>
+</head>
+<body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+    <script type="text/babel">
+        const { useState } = React;
+
+        const mockUser = { id: '1', username: '语言学习者', currentLanguage: 'english' };
+        const courses = [
+            { id: '1', title: '英语入门课程', language: 'english', level: '入门', thumbnail: 'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=400&h=250&fit=crop', description: '从基础开始，轻松学英语' },
+            { id: '2', title: '日语N5备考', language: 'japanese', level: '初级', thumbnail: 'https://images.unsplash.com/photo-1528164344705-47542687000d?w=400&h=250&fit=crop', description: 'JLPT N5考试必备' },
+            { id: '3', title: '韩语日常会话', language: 'korean', level: '入门', thumbnail: 'https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?w=400&h=250&fit=crop', description: '旅行和生活常用韩语' },
+            { id: '4', title: '商务英语', language: 'english', level: '中级', thumbnail: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=250&fit=crop', description: '职场英语提升' }
+        ];
+        const languages = [
+            { code: 'english', name: '英语', flag: '🇬🇧' },
+            { code: 'japanese', name: '日语', flag: '🇯🇵' },
+            { code: 'korean', name: '韩语', flag: '🇰🇷' }
+        ];
+
+        function Navbar({ activeTab, setActiveTab }) {
+            const tabs = [
+                { id: 'home', name: '首页' },
+                { id: 'courses', name: '课程' },
+                { id: 'practice', name: '练习' },
+                { id: 'progress', name: '进度' },
+                { id: 'community', name: '社区' },
+                { id: 'profile', name: '我的' }
+            ];
+            return (
+                <nav className="bg-white shadow-md sticky top-0 z-50">
+                    <div className="max-w-7xl mx-auto px-4">
+                        <div className="flex items-center justify-between h-16">
+                            <h1 className="text-2xl font-bold text-blue-600">🌍 语言学习</h1>
+                            <div className="flex space-x-1">
+                                {tabs.map(tab => (
+                                    <button key={tab.id} onClick={() => setActiveTab(tab.id)}
+                                        className={`px-4 py-2 rounded-lg font-medium transition-all ${activeTab === tab.id ? 'bg-blue-600 text-white' : 'text-gray-600 hover:bg-gray-100'}`}
+                                    >
+                                        {tab.name}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            );
+        }
+
+        function Home({ setActiveTab, setCurrentLanguage, currentLanguage }) {
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50">
+                    <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-20 px-4">
+                        <div className="max-w-4xl mx-auto text-center">
+                            <h1 className="text-5xl font-bold mb-6 animate-float">开始您的语言学习之旅</h1>
+                            <p className="text-xl mb-8 opacity-90">支持英语、日语、韩语多语言学习，沉浸式体验</p>
+                            <div className="mb-8">
+                                <p className="mb-4 text-lg">选择您要学习的语言：</p>
+                                <div className="flex flex-wrap justify-center gap-4">
+                                    {languages.map(lang => (
+                                        <button key={lang.code} onClick={() => setCurrentLanguage(lang.code)}
+                                            className={`flex items-center space-x-2 px-6 py-3 rounded-full text-lg font-semibold transition-all ${currentLanguage === lang.code ? 'bg-orange-500 text-white shadow-lg scale-105' : 'bg-white text-gray-800 hover:bg-gray-100'}`}
+                                        >
+                                            <span className="text-2xl">{lang.flag}</span>
+                                            <span>{lang.name}</span>
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                            <button onClick={() => setActiveTab('courses')}
+                                className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-full text-lg font-bold shadow-lg hover:shadow-xl transition-all"
+                            >
+                                开始学习 →
+                            </button>
+                        </div>
+                    </div>
+                    <div className="max-w-7xl mx-auto px-4 py-16">
+                        <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">推荐课程</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            {courses.map(course => (
+                                <div key={course.id} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all hover:-translate-y-2 cursor-pointer" onClick={() => setActiveTab('courses')}>
+                                    <img src={course.thumbnail} alt={course.title} className="w-full h-48 object-cover" />
+                                    <div className="p-5">
+                                        <div className="flex items-center justify-between mb-2">
+                                            <span className="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-semibold">{course.level}</span>
+                                            <span className="text-gray-500 text-sm">{languages.find(l => l.code === course.language)?.name}</span>
+                                        </div>
+                                        <h3 className="text-lg font-bold text-gray-800 mb-2">{course.title}</h3>
+                                        <p className="text-gray-600 text-sm">{course.description}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                    <div className="bg-white py-16 px-4">
+                        <div className="max-w-5xl mx-auto">
+                            <h2 className="text-3xl font-bold text-gray-800 mb-12 text-center">平台特色</h2>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                {[
+                                    { icon: '🌍', title: '多语言支持', desc: '英语、日语、韩语，一站式学习' },
+                                    { icon: '🎯', title: '分级课程', desc: '从入门到高级，循序渐进' },
+                                    { icon: '📊', title: '进度追踪', desc: '可视化学习数据，了解进步' },
+                                    { icon: '🎮', title: '互动练习', desc: '单词、语法、口语、听力全面训练' },
+                                    { icon: '👥', title: '社区交流', desc: '与其他学习者一起进步' },
+                                    { icon: '🏆', title: '成就系统', desc: '激励持续学习，获得成就感' }
+                                ].map((feature, i) => (
+                                    <div key={i} className="text-center p-8 bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl">
+                                        <div className="text-5xl mb-4">{feature.icon}</div>
+                                        <h3 className="text-xl font-bold text-gray-800 mb-2">{feature.title}</h3>
+                                        <p className="text-gray-600">{feature.desc}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function Courses() {
+            return (
+                <div className="min-h-screen bg-gray-50 py-12 px-4">
+                    <div className="max-w-7xl mx-auto">
+                        <h1 className="text-4xl font-bold text-gray-800 mb-8">📚 课程中心</h1>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {courses.map(course => (
+                                <div key={course.id} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all">
+                                    <img src={course.thumbnail} alt={course.title} className="w-full h-48 object-cover" />
+                                    <div className="p-6">
+                                        <div className="flex items-center justify-between mb-3">
+                                            <span className="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-semibold">{course.level}</span>
+                                            <span className="text-gray-500">{languages.find(l => l.code === course.language)?.name}</span>
+                                        </div>
+                                        <h3 className="text-xl font-bold text-gray-800 mb-2">{course.title}</h3>
+                                        <p className="text-gray-600 mb-4">{course.description}</p>
+                                        <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold transition-colors">
+                                            开始学习
+                                        </button>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function Practice() {
+            const practices = [
+                { icon: '📝', title: '单词记忆', desc: '闪卡式学习，高效记忆词汇', color: 'from-blue-500 to-blue-600' },
+                { icon: '📖', title: '语法练习', desc: '系统语法训练，扎实基础', color: 'from-purple-500 to-purple-600' },
+                { icon: '🎤', title: '口语跟读', desc: 'AI发音评估，提升口语', color: 'from-orange-500 to-orange-600' },
+                { icon: '🎧', title: '听力训练', desc: '原声材料，提升听力理解', color: 'from-green-500 to-green-600' }
+            ];
+            return (
+                <div className="min-h-screen bg-gray-50 py-12 px-4">
+                    <div className="max-w-6xl mx-auto">
+                        <h1 className="text-4xl font-bold text-gray-800 mb-8">🎯 练习中心</h1>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            {practices.map((p, i) => (
+                                <div key={i} className={`bg-gradient-to-br ${p.color} text-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer hover:scale-105`}>
+                                    <div className="text-6xl mb-4">{p.icon}</div>
+                                    <h3 className="text-2xl font-bold mb-2">{p.title}</h3>
+                                    <p className="opacity-90">{p.desc}</p>
+                                    <button className="mt-6 bg-white text-gray-800 px-6 py-2 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+                                        开始练习 →
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function Progress() {
+            return (
+                <div className="min-h-screen bg-gray-50 py-12 px-4">
+                    <div className="max-w-5xl mx-auto">
+                        <h1 className="text-4xl font-bold text-gray-800 mb-8">📊 学习进度</h1>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                            {[
+                                { label: '学习天数', value: '28', icon: '📅' },
+                                { label: '已学单词', value: '456', icon: '📝' },
+                                { label: '完成课程', value: '5', icon: '✅' },
+                                { label: '练习时长', value: '42h', icon: '⏱️' },
+                                { label: '连续打卡', value: '15', icon: '🔥' },
+                                { label: '正确率', value: '89%', icon: '🎯' }
+                            ].map((stat, i) => (
+                                <div key={i} className="bg-white p-6 rounded-2xl shadow-lg text-center">
+                                    <div className="text-4xl mb-2">{stat.icon}</div>
+                                    <div className="text-3xl font-bold text-blue-600 mb-1">{stat.value}</div>
+                                    <div className="text-gray-600">{stat.label}</div>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="bg-white p-8 rounded-2xl shadow-lg">
+                            <h2 className="text-2xl font-bold text-gray-800 mb-6">本周学习</h2>
+                            <div className="grid grid-cols-7 gap-2">
+                                {['一', '二', '三', '四', '五', '六', '日'].map((day, i) => (
+                                    <div key={i} className="text-center">
+                                        <div className={`w-12 h-12 mx-auto rounded-full flex items-center justify-center font-semibold ${i < 5 ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-500'}`}>
+                                            {day}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function Community() {
+            const posts = [
+                { user: '日语爱好者', avatar: '👨‍💻', title: '分享：高效记忆日语五十音的方法', likes: 45, comments: 12, time: '2小时前' },
+                { user: '韩语小白', avatar: '👩‍🎓', title: '求推荐好用的韩语学习APP', likes: 28, comments: 36, time: '5小时前' },
+                { user: '英语达人', avatar: '🧑‍💼', title: '我的365天英语学习打卡记录', likes: 128, comments: 42, time: '1天前' }
+            ];
+            return (
+                <div className="min-h-screen bg-gray-50 py-12 px-4">
+                    <div className="max-w-4xl mx-auto">
+                        <h1 className="text-4xl font-bold text-gray-800 mb-8">👥 学习社区</h1>
+                        <div className="space-y-4">
+                            {posts.map((post, i) => (
+                                <div key={i} className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all">
+                                    <div className="flex items-center space-x-4 mb-4">
+                                        <div className="text-4xl">{post.avatar}</div>
+                                        <div>
+                                            <div className="font-semibold text-gray-800">{post.user}</div>
+                                            <div className="text-sm text-gray-500">{post.time}</div>
+                                        </div>
+                                    </div>
+                                    <h3 className="text-xl font-bold text-gray-800 mb-3">{post.title}</h3>
+                                    <div className="flex space-x-6 text-gray-500">
+                                        <span>❤️ {post.likes}</span>
+                                        <span>💬 {post.comments}</span>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function Profile() {
+            return (
+                <div className="min-h-screen bg-gray-50 py-12 px-4">
+                    <div className="max-w-3xl mx-auto">
+                        <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
+                            <div className="bg-gradient-to-r from-blue-600 to-purple-600 h-32"></div>
+                            <div className="px-8 pb-8 -mt-16">
+                                <div className="w-32 h-32 bg-gradient-to-br from-blue-400 to-purple-400 rounded-full border-4 border-white shadow-lg flex items-center justify-center text-5xl">
+                                    👤
+                                </div>
+                                <h1 className="text-3xl font-bold text-gray-800 mt-4">{mockUser.username}</h1>
+                                <p className="text-gray-500">多语言学习者</p>
+                            </div>
+                        </div>
+                        <div className="mt-8 bg-white rounded-2xl shadow-lg p-6">
+                            <h2 className="text-xl font-bold text-gray-800 mb-4">🏆 成就徽章</h2>
+                            <div className="grid grid-cols-3 gap-4">
+                                {['⭐ 新手上路', '🔥 坚持一周', '📚 学习达人'].map((badge, i) => (
+                                    <div key={i} className="text-center p-4 bg-gradient-to-br from-yellow-50 to-orange-50 rounded-xl">
+                                        <div className="text-3xl mb-2">{badge.split(' ')[0]}</div>
+                                        <div className="font-semibold text-gray-700">{badge.split(' ').slice(1).join(' ')}</div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                        <div className="mt-8 bg-white rounded-2xl shadow-lg p-6">
+                            <h2 className="text-xl font-bold text-gray-800 mb-4">⚙️ 设置</h2>
+                            <div className="space-y-4">
+                                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                                    <span className="font-medium">学习通知</span>
+                                    <div className="w-12 h-6 bg-blue-500 rounded-full relative cursor-pointer">
+                                        <div className="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+                                    </div>
+                                </div>
+                                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                                    <span className="font-medium">每日学习目标</span>
+                                    <span className="text-blue-600 font-semibold">30分钟</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function App() {
+            const [activeTab, setActiveTab] = useState('home');
+            const [currentLanguage, setCurrentLanguage] = useState('english');
+            return (
+                <div>
+                    <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
+                    {activeTab === 'home' && <Home setActiveTab={setActiveTab} setCurrentLanguage={setCurrentLanguage} currentLanguage={currentLanguage} />}
+                    {activeTab === 'courses' && <Courses />}
+                    {activeTab === 'practice' && <Practice />}
+                    {activeTab === 'progress' && <Progress />}
+                    {activeTab === 'community' && <Community />}
+                    {activeTab === 'profile' && <Profile />}
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
 </html>
