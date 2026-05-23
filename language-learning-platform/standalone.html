@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 多语种在线学习平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                    🌍 语言学习
+                </h1>
+                <div class="flex space-x-1">
+                    <button onclick="switchTab('home')" class="tab-btn px-4 py-2 rounded-lg font-medium transition-all bg-blue-600 text-white" data-tab="home">首页</button>
+                    <button onclick="switchTab('courses')" class="tab-btn px-4 py-2 rounded-lg font-medium transition-all text-gray-600 hover:bg-gray-100" data-tab="courses">课程</button>
+                    <button onclick="switchTab('practice')" class="tab-btn px-4 py-2 rounded-lg font-medium transition-all text-gray-600 hover:bg-gray-100" data-tab="practice">练习</button>
+                    <button onclick="switchTab('progress')" class="tab-btn px-4 py-2 rounded-lg font-medium transition-all text-gray-600 hover:bg-gray-100" data-tab="progress">进度</button>
+                    <button onclick="switchTab('community')" class="tab-btn px-4 py-2 rounded-lg font-medium transition-all text-gray-600 hover:bg-gray-100" data-tab="community">社区</button>
+                    <button onclick="switchTab('profile')" class="tab-btn px-4 py-2 rounded-lg font-medium transition-all text-gray-600 hover:bg-gray-100" data-tab="profile">我的</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页 -->
+    <div id="home" class="tab-content active">
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-20 px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-5xl font-bold mb-6 animate-float">开始您的语言学习之旅</h1>
+                <p class="text-xl mb-8 opacity-90">支持英语、日语、韩语多语言学习，沉浸式体验</p>
+                
+                <div class="mb-8">
+                    <p class="mb-4 text-lg">选择您要学习的语言：</p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button onclick="setLanguage('english')" id="lang-english" class="flex items-center space-x-2 px-6 py-3 rounded-full text-lg font-semibold transition-all bg-orange-500 text-white shadow-lg scale-105">
+                            <span class="text-2xl">🇬🇧</span><span>英语</span>
+                        </button>
+                        <button onclick="setLanguage('japanese')" id="lang-japanese" class="flex items-center space-x-2 px-6 py-3 rounded-full text-lg font-semibold transition-all bg-white text-gray-800 hover:bg-gray-100">
+                            <span class="text-2xl">🇯🇵</span><span>日语</span>
+                        </button>
+                        <button onclick="setLanguage('korean')" id="lang-korean" class="flex items-center space-x-2 px-6 py-3 rounded-full text-lg font-semibold transition-all bg-white text-gray-800 hover:bg-gray-100">
+                            <span class="text-2xl">🇰🇷</span><span>韩语</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button onclick="switchTab('courses')" class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-full text-lg font-bold shadow-lg hover:shadow-xl transition-all">
+                    开始学习 →
+                </button>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 py-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">推荐课程</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div onclick="switchTab('courses')" class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all hover:-translate-y-2 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=400&h=250&fit=crop" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-semibold">入门</span>
+                            <span class="text-gray-500 text-sm">英语</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">英语入门课程</h3>
+                        <p class="text-gray-600 text-sm">从基础开始，轻松学英语</p>
+                    </div>
+                </div>
+                <div onclick="switchTab('courses')" class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all hover:-translate-y-2 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?w=400&h=250&fit=crop" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-semibold">初级</span>
+                            <span class="text-gray-500 text-sm">日语</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">日语N5备考</h3>
+                        <p class="text-gray-600 text-sm">JLPT N5考试必备</p>
+                    </div>
+                </div>
+                <div onclick="switchTab('courses')" class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all hover:-translate-y-2 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?w=400&h=250&fit=crop" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-semibold">入门</span>
+                            <span class="text-gray-500 text-sm">韩语</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">韩语日常会话</h3>
+                        <p class="text-gray-600 text-sm">旅行和生活常用韩语</p>
+                    </div>
+                </div>
+                <div onclick="switchTab('courses')" class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all hover:-translate-y-2 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=250&fit=crop" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-semibold">中级</span>
+                            <span class="text-gray-500 text-sm">英语</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">商务英语</h3>
+                        <p class="text-gray-600 text-sm">职场英语提升</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white py-16 px-4">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-800 mb-12 text-center">平台特色</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center p-8 bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl">
+                        <div class="text-5xl mb-4">🌍</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">多语言支持</h3>
+                        <p class="text-gray-600">英语、日语、韩语，一站式学习</p>
+                    </div>
+                    <div class="text-center p-8 bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl">
+                        <div class="text-5xl mb-4">🎯</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">分级课程</h3>
+                        <p class="text-gray-600">从入门到高级，循序渐进</p>
+                    </div>
+                    <div class="text-center p-8 bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl">
+                        <div class="text-5xl mb-4">📊</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">进度追踪</h3>
+                        <p class="text-gray-600">可视化学习数据，了解进步</p>
+                    </div>
+                    <div class="text-center p-8 bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl">
+                        <div class="text-5xl mb-4">🎮</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">互动练习</h3>
+                        <p class="text-gray-600">单词、语法、口语、听力全面训练</p>
+                    </div>
+                    <div class="text-center p-8 bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl">
+                        <div class="text-5xl mb-4">👥</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">社区交流</h3>
+                        <p class="text-gray-600">与其他学习者一起进步</p>
+                    </div>
+                    <div class="text-center p-8 bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl">
+                        <div class="text-5xl mb-4">🏆</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">成就系统</h3>
+                        <p class="text-gray-600">激励持续学习，获得成就感</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 课程页 -->
+    <div id="courses" class="tab-content">
+        <div class="min-h-screen bg-gray-50 py-12 px-4">
+            <div class="max-w-7xl mx-auto">
+                <h1 class="text-4xl font-bold text-gray-800 mb-8">📚 课程中心</h1>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all">
+                        <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=400&h=250&fit=crop" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-semibold">入门</span>
+                                <span class="text-gray-500">英语</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">英语入门课程</h3>
+                            <p class="text-gray-600 mb-4">从基础开始，轻松学英语</p>
+                            <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold transition-colors">开始学习</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all">
+                        <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?w=400&h=250&fit=crop" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-semibold">初级</span>
+                                <span class="text-gray-500">日语</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">日语N5备考</h3>
+                            <p class="text-gray-600 mb-4">JLPT N5考试必备</p>
+                            <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold transition-colors">开始学习</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all">
+                        <img src="https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?w=400&h=250&fit=crop" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-semibold">入门</span>
+                                <span class="text-gray-500">韩语</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">韩语日常会话</h3>
+                            <p class="text-gray-600 mb-4">旅行和生活常用韩语</p>
+                            <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold transition-colors">开始学习</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=250&fit=crop" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-semibold">中级</span>
+                                <span class="text-gray-500">英语</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">商务英语</h3>
+                            <p class="text-gray-600 mb-4">职场英语提升</p>
+                            <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold transition-colors">开始学习</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=250&fit=crop" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-semibold">中级</span>
+                                <span class="text-gray-500">日语</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">日语N3进阶</h3>
+                            <p class="text-gray-600 mb-4">中级日语系统学习</p>
+                            <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold transition-colors">开始学习</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=400&h=250&fit=crop" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-semibold">高级</span>
+                                <span class="text-gray-500">英语</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">雅思高分突破</h3>
+                            <p class="text-gray-600 mb-4">冲刺雅思7.5+</p>
+                            <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold transition-colors">开始学习</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 练习页 -->
+    <div id="practice" class="tab-content">
+        <div class="min-h-screen bg-gray-50 py-12 px-4">
+            <div class="max-w-6xl mx-auto">
+                <h1 class="text-4xl font-bold text-gray-800 mb-8">🎯 练习中心</h1>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer hover:scale-105">
+                        <div class="text-6xl mb-4">📝</div>
+                        <h3 class="text-2xl font-bold mb-2">单词记忆</h3>
+                        <p class="opacity-90 mb-6">闪卡式学习，高效记忆词汇</p>
+                        <button class="bg-white text-gray-800 px-6 py-2 rounded-full font-semibold hover:bg-gray-100 transition-colors">开始练习 →</button>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-500 to-purple-600 text-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer hover:scale-105">
+                        <div class="text-6xl mb-4">📖</div>
+                        <h3 class="text-2xl font-bold mb-2">语法练习</h3>
+                        <p class="opacity-90 mb-6">系统语法训练，扎实基础</p>
+                        <button class="bg-white text-gray-800 px-6 py-2 rounded-full font-semibold hover:bg-gray-100 transition-colors">开始练习 →</button>
+                    </div>
+                    <div class="bg-gradient-to-br from-orange-500 to-orange-600 text-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer hover:scale-105">
+                        <div class="text-6xl mb-4">🎤</div>
+                        <h3 class="text-2xl font-bold mb-2">口语跟读</h3>
+                        <p class="opacity-90 mb-6">AI发音评估，提升口语</p>
+                        <button class="bg-white text-gray-800 px-6 py-2 rounded-full font-semibold hover:bg-gray-100 transition-colors">开始练习 →</button>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-500 to-green-600 text-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer hover:scale-105">
+                        <div class="text-6xl mb-4">🎧</div>
+                        <h3 class="text-2xl font-bold mb-2">听力训练</h3>
+                        <p class="opacity-90 mb-6">原声材料，提升听力理解</p>
+                        <button class="bg-white text-gray-800 px-6 py-2 rounded-full font-semibold hover:bg-gray-100 transition-colors">开始练习 →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 进度页 -->
+    <div id="progress" class="tab-content">
+        <div class="min-h-screen bg-gray-50 py-12 px-4">
+            <div class="max-w-5xl mx-auto">
+                <h1 class="text-4xl font-bold text-gray-800 mb-8">📊 学习进度</h1>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg text-center">
+                        <div class="text-4xl mb-2">📅</div>
+                        <div class="text-3xl font-bold text-blue-600 mb-1">28</div>
+                        <div class="text-gray-600">学习天数</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg text-center">
+                        <div class="text-4xl mb-2">📝</div>
+                        <div class="text-3xl font-bold text-blue-600 mb-1">456</div>
+                        <div class="text-gray-600">已学单词</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg text-center">
+                        <div class="text-4xl mb-2">✅</div>
+                        <div class="text-3xl font-bold text-blue-600 mb-1">5</div>
+                        <div class="text-gray-600">完成课程</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg text-center">
+                        <div class="text-4xl mb-2">⏱️</div>
+                        <div class="text-3xl font-bold text-blue-600 mb-1">42h</div>
+                        <div class="text-gray-600">练习时长</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg text-center">
+                        <div class="text-4xl mb-2">🔥</div>
+                        <div class="text-3xl font-bold text-blue-600 mb-1">15</div>
+                        <div class="text-gray-600">连续打卡</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg text-center">
+                        <div class="text-4xl mb-2">🎯</div>
+                        <div class="text-3xl font-bold text-blue-600 mb-1">89%</div>
+                        <div class="text-gray-600">正确率</div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">本周学习</h2>
+                    <div class="grid grid-cols-7 gap-2">
+                        <div class="text-center"><div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center font-semibold bg-blue-500 text-white">一</div></div>
+                        <div class="text-center"><div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center font-semibold bg-blue-500 text-white">二</div></div>
+                        <div class="text-center"><div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center font-semibold bg-blue-500 text-white">三</div></div>
+                        <div class="text-center"><div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center font-semibold bg-blue-500 text-white">四</div></div>
+                        <div class="text-center"><div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center font-semibold bg-blue-500 text-white">五</div></div>
+                        <div class="text-center"><div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center font-semibold bg-gray-200 text-gray-500">六</div></div>
+                        <div class="text-center"><div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center font-semibold bg-gray-200 text-gray-500">日</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 社区页 -->
+    <div id="community" class="tab-content">
+        <div class="min-h-screen bg-gray-50 py-12 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-4xl font-bold text-gray-800 mb-8">👥 学习社区</h1>
+                <div class="space-y-4">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="text-4xl">👨‍💻</div>
+                            <div>
+                                <div class="font-semibold text-gray-800">日语爱好者</div>
+                                <div class="text-sm text-gray-500">2小时前</div>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">分享：高效记忆日语五十音的方法</h3>
+                        <div class="flex space-x-6 text-gray-500">
+                            <span>❤️ 45</span>
+                            <span>💬 12</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="text-4xl">👩‍🎓</div>
+                            <div>
+                                <div class="font-semibold text-gray-800">韩语小白</div>
+                                <div class="text-sm text-gray-500">5小时前</div>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">求推荐好用的韩语学习APP</h3>
+                        <div class="flex space-x-6 text-gray-500">
+                            <span>❤️ 28</span>
+                            <span>💬 36</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="text-4xl">🧑‍💼</div>
+                            <div>
+                                <div class="font-semibold text-gray-800">英语达人</div>
+                                <div class="text-sm text-gray-500">1天前</div>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">我的365天英语学习打卡记录</h3>
+                        <div class="flex space-x-6 text-gray-500">
+                            <span>❤️ 128</span>
+                            <span>💬 42</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 个人中心 -->
+    <div id="profile" class="tab-content">
+        <div class="min-h-screen bg-gray-50 py-12 px-4">
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-600 to-purple-600 h-32"></div>
+                    <div class="px-8 pb-8 -mt-16">
+                        <div class="w-32 h-32 bg-gradient-to-br from-blue-400 to-purple-400 rounded-full border-4 border-white shadow-lg flex items-center justify-center text-5xl">👤</div>
+                        <h1 class="text-3xl font-bold text-gray-800 mt-4">语言学习者</h1>
+                        <p class="text-gray-500">多语言学习者</p>
+                    </div>
+                </div>
+                <div class="mt-8 bg-white rounded-2xl shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">🏆 成就徽章</h2>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="text-center p-4 bg-gradient-to-br from-yellow-50 to-orange-50 rounded-xl">
+                            <div class="text-3xl mb-2">⭐</div>
+                            <div class="font-semibold text-gray-700">新手上路</div>
+                        </div>
+                        <div class="text-center p-4 bg-gradient-to-br from-yellow-50 to-orange-50 rounded-xl">
+                            <div class="text-3xl mb-2">🔥</div>
+                            <div class="font-semibold text-gray-700">坚持一周</div>
+                        </div>
+                        <div class="text-center p-4 bg-gradient-to-br from-yellow-50 to-orange-50 rounded-xl">
+                            <div class="text-3xl mb-2">📚</div>
+                            <div class="font-semibold text-gray-700">学习达人</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 bg-white rounded-2xl shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">⚙️ 设置</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                            <span class="font-medium">学习通知</span>
+                            <div class="w-12 h-6 bg-blue-500 rounded-full relative cursor-pointer">
+                                <div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                            <span class="font-medium">每日学习目标</span>
+                            <span class="text-blue-600 font-semibold">30分钟</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLanguage = 'english';
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('text-gray-600', 'hover:bg-gray-100');
+            });
+            document.getElementById(tabName).classList.add('active');
+            const activeBtn = document.querySelector(`[data-tab="${tabName}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-blue-600', 'text-white');
+                activeBtn.classList.remove('text-gray-600', 'hover:bg-gray-100');
+            }
+        }
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            ['english', 'japanese', 'korean'].forEach(l => {
+                const btn = document.getElementById(`lang-${l}`);
+                if (l === lang) {
+                    btn.classList.add('bg-orange-500', 'text-white', 'shadow-lg', 'scale-105');
+                    btn.classList.remove('bg-white', 'text-gray-800', 'hover:bg-gray-100');
+                } else {
+                    btn.classList.remove('bg-orange-500', 'text-white', 'shadow-lg', 'scale-105');
+                    btn.classList.add('bg-white', 'text-gray-800', 'hover:bg-gray-100');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
